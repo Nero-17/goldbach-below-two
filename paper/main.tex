@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newenvironment{restated}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}%
+  \textbf{#1~\ref{#2}.}\itshape}{\end{minipage}\par\medskip}
+\newcommand{\exponentstatement}{For every sufficiently large even integer \(N\),
+\[
+ D_{0.737365562}(N)>6.408362\cdot10^{-9}H_N.
+\]
+In particular, the Goldbach proposition \(1+1.737365562\) holds.}
+\newcommand{\mainstatement}{For every even integer \(N\ge E_7(14000)\), the number of distinct prime summands \(p\) in representations
+\[
+ N=p+rq,\qquad p,q\ \text{prime},\qquad
+ r=1\ \text{or}\ r\ \text{prime},\qquad r\le q^{0.737365562}
+\]
+is greater than \(6.408362\cdot10^{-9}H_N\).}
+\newcommand{\globalstatement}{Every even integer \(N\ge4\) has a representation
+\[
+  N=p+rq,\qquad r\le q^{0.99999999},
+\]
+where \(p,q\) are prime and \(r\) is either \(1\) or prime.}
+
+
+
+\title{The \(1+\alpha\) Goldbach conjecture for \(\alpha<2\):\\
+all even integers and an explicit threshold}
+
+
+\author{{\Large \textit{Our Proof} Project\thanks{\textit{Our Proof} is a public project.
+    Its website is \url{https://our-proof.com/goldbach}. For more information please
+    contact \href{mailto:shenzihao@xregion.ai}{shenzihao@xregion.ai}.
+    \newline\textit{Author emails}\enspace
+    Zihao Guo (\href{mailto:guozh@gbu.edu.cn}{guozh@gbu.edu.cn}),
+    Nero Ziyu Li (\href{mailto:ziyu.li2@unswalumni.com}{ziyu.li2@unswalumni.com}
+    and \href{mailto:liziyu@xregion.ai}{liziyu@xregion.ai}),
+    Zihao Shen (\href{mailto:zihao.shen@bnc.ox.ac.uk}{zihao.shen@bnc.ox.ac.uk}),
+    Ziang Yan (\href{mailto:zyan@iss.u-tokyo.ac.jp}{zyan@iss.u-tokyo.ac.jp}).}}\\[1.6ex]
+  {\normalsize Zihao Guo\textsuperscript{1,2}\quad
+    Nero Ziyu Li\textsuperscript{3}\quad
+    Zihao Shen\textsuperscript{4}\quad
+    Ziang Yan\textsuperscript{5}}\\[0.8ex]
+  {\footnotesize\begin{tabular}{@{}c@{}}
+    \textsuperscript{1}Institute for Advanced Research, Great Bay University\\
+    \textsuperscript{2}School of Mathematical Sciences, University of Science and Technology of China\\
+    \textsuperscript{3}Department of Mathematics, Imperial College London\\
+    \textsuperscript{4}Mathematical Institute, University of Oxford\\
+    \textsuperscript{5}Institute of Social Science, University of Tokyo
+  \end{tabular}}}
+\hypersetup{pdfauthor={Zihao Guo, Nero Ziyu Li, Zihao Shen, Ziang Yan}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+In the Li--Liu formulation, an even integer \(N\) satisfies \(1+\alpha\) if it can be written as \(N=p+rq\), where \(p\) and \(q\) are primes, \(r\) is either \(1\) or a prime, and \(r\le q^{\alpha-1}\).
+For all sufficiently large even integers, we lower the best known unconditional exponent to \(1.7374\).
+For this exponent, we give the first explicit threshold known to us in the range \(\alpha<2\), namely \(N_0=E_7(14000)\).
+Extending Li-Shen representations, we prove that there is a fixed \(\alpha<2\) for which every even integer \(N\ge4\) satisfies \(1+\alpha\).
+\end{abstract}
+
+
+\tableofcontents
+
+\section{Introduction}\label{sec:introduction}
+Chen's theorem allows one of the two summands in the binary Goldbach problem to have two prime factors. If these factors are \(r\le q\), how much smaller than \(q\) can one require \(r\) to be? Li and Liu \cite{liliu} measure the restriction by a parameter \(a\) between \(1\) and \(2\). The value \(a=1\) requires a prime remainder and \(a=2\) permits every semiprime. Their unconditional theorem gives \(a=1.9\) for all sufficiently large even integers. Chan \cite[Corollary~1.4]{chan} obtains \(a=1.74816865\) and specifies that the threshold in that result is ineffective.
+
+
+For \(0\le b\le1\), let \(D_b(N)\) count the primes \(p<N\) for which \(N-p\) is prime, or \(N-p=rq\) with primes \(r\le q\) and \(r\le q^b\). The Li--Liu parameter is \(a:=1+b\).
+Let \(D_{1,2}(N)\) count the primes \(p<N\) for which \(N-p>1\) has at most two prime factors counted with multiplicity.
+Let \(B_b(N)\) count the primes \(p\) for which \(N-p=rq\) with primes \(q^b<r\le q\).
+
+
+Each composite remainder determines its ordered factorization uniquely, including the case of a square. A prime remainder corresponds to \(r=1\). Splitting the count by the smaller factor gives the exact identity
+\begin{equation}\label{eq:split}
+ D_b(N)=D_{1,2}(N)-B_b(N).
+\end{equation}
+The two terms have the same arithmetic normalization. With \(\ell\) ranging over primes, put
+\[
+ C_2:=\prod_{\ell>2}\left(1-\frac{1}{(\ell-1)^2}\right),\qquad
+ C_N:= C_2\!\prod_{\substack{\ell\mid N\\ \ell>2}}\frac{\ell-1}{\ell-2},
+ \qquad H_N:=\frac{C_NN}{(\log N)^2}.
+\]
+Here \(C_2\) is the twin-prime constant. All logarithms are natural.
+
+\begin{restated}{Theorem}{thm:exponent}
+\exponentstatement
+\end{restated}
+
+Su and ChatGPT~\cite{su} obtain \(a=1.73808\) from the sieve estimates of Runbo Li and Chan.
+Theorem~\ref{thm:exponent} lowers this value by \(0.000714438\).
+The second result specifies where the same count is positive. Define \(E_1(t):=10^t\) and \(E_{j+1}(t):=10^{E_j(t)}\) for \(j\ge1\).
+
+\begin{restated}{Theorem}{thm:main}
+\mainstatement
+\end{restated}
+
+At the threshold itself, \(N=10^{E_6(14000)}\) has just one odd prime divisor, so \(C_N=4C_2/3\). Thus the theorem gives more than \(4.27224\cdot10^{-9}N/(\log N)^2\) distinct choices for \(p\) even at this endpoint.
+
+How much of the restriction on \(r\) can we retain all the way down to \(N=4\)?
+The squarefree Chen estimates of Li and Shen~\cite{lishen} give a lower bound at each
+even integer beyond the verified binary Goldbach range. In Section~\ref{sec:global} we
+show that the representations with two prime factors in the interval
+\(q^{0.99999999}<r<q\) occupy only part of that lower bound.
+\begin{restated}{Theorem}{thm:global}
+\globalstatement
+\end{restated}
+
+Figure~\ref{fig:angle} shows the part of the two-prime count removed in \eqref{eq:split}. Decreasing \(b\) widens that region. On the face \(rq=N\), the smaller factor runs from logarithmic size \(b/(1+b)\) up to \(1/2\), and the corresponding integral is
+\[
+ \int_{b/(1+b)}^{1/2}\frac{du}{u(1-u)}=\log(1/b).
+\]
+The width of the excluded region therefore enters the proof as a logarithm. To resolve nine decimal places in \(a\), the lower and upper estimates must also retain the gains from individual parts of the sieve.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.67\linewidth]{factor-region.pdf}
+\caption{Logarithmic sizes of the two prime factors for \(b=0.737365562\). The shaded wedge adjacent to \(r=q\) contributes to \(B_b(N)\). The cross marks the intersection of \(r=q^b\) with \(rq=N\).}
+\label{fig:angle}
+\end{figure}
+
+The archive \texttt{analytic-proofs.zip} contains the expanded distribution and transfer
+proofs, including the bounds for the two cusps and the prime-product constants.
+The index in \texttt{threshold-supplement.zip} lists the numerical inputs, the checks
+that recompute the integrals, and those that sum stored directed values. After
+extracting this archive, run \texttt{python check.py} in its top directory.
+It identifies the original sieve data by release and checksum. The formal verification
+cited in Section~\ref{sec:distribution} covers the external Dirichlet zero theorem.
+The sieve estimates in this paper are proved analytically and by directed integer quadrature.
+
+ 
+\section{The exponent 1.737365562 for sufficiently large even integers}\label{sec:exponent}
+By \eqref{eq:split}, it suffices to show that the lower bound for all Chen
+representations exceeds the upper bound for those with \(q^{0.737365562}<r\le q\).
+We estimate both counts with the same singular factor \(C_N\).
+\input{lower}
+\input{upper}
+\input{endpoint}
+ 
+\section{An explicit threshold for the exponent 1.737365562}\label{sec:threshold}
+Bordignon, Johnston and Starichkova~\cite[Theorem~3]{bjs} give the explicit range
+\(N>\exp(\exp(32.7))\) for Chen's theorem, corresponding to \(a=2\).
+For \(a<2\), Li and Liu~\cite{liliu} state their result for sufficiently large even integers.
+Chan~\cite{chan} and Su and ChatGPT~\cite{su} specify that their thresholds are ineffective.
+To our knowledge, Theorem~\ref{thm:main} is the first result in the Li--Liu formulation to give
+both a numerical exponent \(a<2\) and an explicit threshold valid for every even integer above it.
+
+The comparison in Section~\ref{sec:exponent} already gives a positive margin.
+To obtain \(N_0=E_7(14000)\), we bound the progression errors for each even \(N\)
+and sum them with the multiplicities of the sieve weights.
+\input{distribution}
+\input{transfer}
+\input{threshold}
+ 
+\input{global}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\input{references}
+\end{document}

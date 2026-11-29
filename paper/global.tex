@@ -1,0 +1,153 @@
+\section{The exponent 1.99999999 for all even integers}\label{sec:global}
+
+For \(4\le N\le4\cdot10^{18}\), the verification of Oliveira e Silva, Herzog and
+Pardi~\cite{goldbachcheck} supplies two primes with sum \(N\). We can therefore take
+\(r=1\) throughout this range. Beyond it, Li and Shen count representations in which
+the composite remainder is squarefree. Its two prime factors then satisfy \(r<q\).
+We use this strict inequality to estimate how often \(r\) lies between
+\(q^{0.99999999}\) and \(q\).
+
+Let \(A(N)\) count primes \(p<N\) for which \(N-p\) is prime or the product of two
+distinct primes. Recall \(H_N=C_NN/(\log N)^2\) from Section~\ref{sec:introduction}
+and write \(L:=\log N\). The estimates that we need from Li and Shen~\cite{lishen} are
+\begin{equation}\label{eq:global-available}
+\begin{aligned}
+ A(N)&>5.53\cdot10^{-9}N &&(42.83\le L\le106),\\
+ A(N)&>0.000147859\,H_N &&(106\le L\le4600),\\
+ A(N)&>0.0059\,H_N &&(L\ge4600).
+\end{aligned}
+\end{equation}
+We give the conversion to our normalization. The Dirichlet zero estimates invoked
+in that paper apply by the all-modulus theorem recorded in~\cite{zero}, items~1 and~5.
+
+On \(42.83\le L\le106\), the weight of \(p\) is
+\((\log p)(p/N)(1-p/N)\le L/4\). In units of \(NV_N(z)/6\), the weighted count
+exceeds \(0.008\) on \([42.83,43]\) by Proposition~2.1 of~\cite{lishen};
+on the \(1{,}295\) intervals covering \([43,106]\) it is at least \(0.000011896\)
+by the table on p.~26. Here \(V_N(z)\) is the product of \((\ell-2)/(\ell-1)\)
+over odd primes \(\ell\le z\) with \(\ell\nmid N\).
+The first cutoff has \(\log z=4.0625\), and the interval records give \(z<19500\)
+throughout the remaining range. Thus
+\[
+ V_N(z)\ge\prod_{\substack{2<\ell\le19500\\\ell\ {\rm prime}}}
+            \frac{\ell-2}{\ell-1}>0.074.
+\]
+For an integer check, start at \(10^9\) and, for each of the \(2{,}211\) odd primes
+through \(19500\) in increasing order, replace the current integer \(v\) by
+\(\lfloor v(\ell-2)/(\ell-1)\rfloor\). The final value is \(75{,}001{,}161\).
+Dividing by \(L/4\) now gives the first line of~\eqref{eq:global-available},
+since \((2/3)(0.000011896)(0.074)/106>5.53\cdot10^{-9}\).
+
+On \([106,4600]\) the unit is \(NV_N(z)/2\). The table gives a lower bound of
+\(0.000295718\) in these units on all \(724\) intervals. Each prime now has weight
+\((\log p)(1-p/N)\le L\). Extending the product to \(N\) and factoring it yields
+\[
+ V_N(z)\ge V_N(N)\ge 2C_N\prod_{\substack{\ell\le N\\\ell\ {\rm prime}}}(1-1/\ell)
+       >C_N/L,
+\]
+where the last inequality follows from Rosser and Schoenfeld~\cite[(3.25)]{rosserschoenfeld}
+for \(L\ge106\). This proves the middle bound. For \(L\ge4600\), Proposition~3.1
+of~\cite{lishen} gives \(A(N)>0.0059(2e^{-\gamma})H_N\), and \(2e^{-\gamma}>1\).
+
+Let \(\delta:=10^{-8}\) and let \(B(N)\) count the primes \(p\) for which
+\(N-p=rq\) with primes \(q^{1-\delta}<r<q\). Then \(D_{1-\delta}(N)=A(N)-B(N)\).
+For each prime \(r\le\sqrt N\), the possible \(q\) lie in the interval
+\[
+ \bigl(r,\ \min\{r^{1/(1-\delta)},N/r\}\bigr].
+\]
+Denote its length by \(H(r)\). The inequality \(1-e^{-u}\le u\) for \(u\ge0\) gives
+\begin{equation}\label{eq:global-length}
+ H(r)\le\frac{\delta}{1-\delta}\,(\log r)\,r^{1/(1-\delta)}.
+\end{equation}
+When \(r=2\), the upper endpoint is less than \(3\); for odd \(r\), the possible
+values \(q>r\) are odd, so there are at most \(H(r)/2\) of them.
+Using \(\sum_{\ell\le x,\ \ell\ {\rm prime}}\log\ell<1.01624x\)
+from~\cite[(3.32)]{rosserschoenfeld} in~\eqref{eq:global-length} gives, for \(L\le106\),
+\begin{equation}\label{eq:global-low-loss}
+ \frac{B(N)}N\le
+ \frac{1.01624\,\delta}{2(1-\delta)}
+ \exp\!\left(\frac{\delta L}{2(1-\delta)}\right)<5.09\cdot10^{-9}.
+\end{equation}
+
+For larger \(L\) we first bound the total length uniformly. The two possible upper
+endpoints coincide at \(R:=N^{(1-\delta)/(2-\delta)}\).
+Since \(R^{1+1/(1-\delta)}=N\), inequality~\eqref{eq:global-length} and
+\(\pi(R)\le1.25506R/\log R\) from~\cite[(3.6)]{rosserschoenfeld} give
+\(\sum_{r\le R}H(r)\le1.25506\,\delta N/(1-\delta)\), where \(r\) runs over primes.
+Above \(R\), integrate the decreasing function \(N/r-r\) against the prime count.
+It vanishes at \(\sqrt N\), so partial summation gives
+\[
+ \sum_{R<r\le\sqrt N}H(r)
+ \le\int_R^{\sqrt N}\pi(t)(N/t^2+1)\,dt
+ \le\frac{2(1.25506)N}{\log R}\log\frac{\sqrt N}{R}
+ =\frac{1.25506\,\delta N}{1-\delta}.
+\]
+
+To count the primes in these intervals put \(Q:=N^{0.15}\) and \(Y:=N^{0.0375}\).
+There are at most \(Y\) choices with \(p\le Y\). When \(r\le Y\), we have
+\(rq\le Y^{1+1/(1-\delta)}<N^{0.08}\), and each integer \(rq\) determines \(p\).
+Together these two cases cost at most \(2N^{0.08}\).
+For each remaining \(r\), both \(q\) and \(N-rq\) are primes greater than \(Y\).
+For every prime \(\ell\le Y<r\), the two forbidden residues for \(q\) are \(0\)
+and \(Nr^{-1}\bmod\ell\). Their number \(\nu_\ell\) is one if \(\ell\mid N\)
+and two otherwise.
+
+The arithmetic large sieve bounds the count for this \(r\) by \((H(r)+Q^2)/G\), with
+\[
+ G:=\sum_{\substack{d\le Q,\ d\ {\rm squarefree}\\
+                     \ell\mid d\ \Rightarrow\ \ell\le Y}}
+             \prod_{\ell\mid d}\frac{\nu_\ell}{\ell-\nu_\ell}.
+\]
+Indeed the interval starts at an integer and contains at most \(H(r)\) integers.
+Apply Montgomery and Vaughan~\cite[Theorem~1, (1.4)]{montgomeryvaughan} to its
+indicator of surviving integers at the reduced fractions of denominators \(d\le Q\).
+Their spacing is at least \(Q^{-2}\). Summing the local lower bound
+\cite[(2.7)]{montgomeryvaughan} over the indicated \(d\) gives the denominator \(G\).
+
+If the restriction \(d\le Q\) is dropped, the sum equals
+\(\prod_{\ell\le Y}(1-\nu_\ell/\ell)^{-1}\), with products here over primes.
+Under the probability measure proportional to these weights, the mean of \(\log d\) is
+\[
+ \sum_{\ell\le Y}\frac{\nu_\ell\log\ell}{\ell}
+ \le 2\sum_{\ell\le Y}\frac{\log\ell}{\ell}<2\log Y=\tfrac12\log Q
+\]
+by~\cite[(3.24)]{rosserschoenfeld}. Markov's inequality leaves at least half the
+weight on \(d\le Q\). The local Euler factors give
+\[
+ \frac{\prod_{\ell\le Y}(1-\nu_\ell/\ell)}
+      {\prod_{\ell\le Y}(1-1/\ell)^2}
+ =2\prod_{2<\ell\le Y}\left(1-\frac1{(\ell-1)^2}\right)
+     \prod_{\substack{2<\ell\le Y\\\ell\mid N}}\frac{\ell-1}{\ell-2}
+ \le 4C_N,
+\]
+since \(C_2>1/2\). Also \(\prod_{\ell\le Y}(1-1/\ell)^{-1}
+\ge\sum_{n\le Y}1/n>\log Y\). Thus \(G\ge(\log Y)^2/(8C_N)\).
+
+Summing over at most \(\sqrt N\) choices of \(r\), using the two length bounds and
+restoring the small primes, gives
+\begin{equation}\label{eq:global-high-loss}
+ \frac{B(N)}{H_N}\le
+ \frac8{0.0375^2}
+ \left(\frac{2(1.25506)\delta}{1-\delta}+e^{-0.2L}\right)
+       +4L^2 e^{-0.92L}<0.00014634\qquad(L\ge106).
+\end{equation}
+The nonconstant terms decrease on this range. Substitution at \(L=106\)
+gives an upper bound below \(0.000146330\).
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\begin{theorem}\label{thm:global}
+\globalstatement
+\end{theorem}
+\begin{proof}
+For \(42.83\le L\le106\), subtract~\eqref{eq:global-low-loss} from the first
+line of~\eqref{eq:global-available}. The number of admissible \(p\) exceeds
+\(4.4\cdot10^{-10}N\). For \(L\ge106\), the other two lines
+of~\eqref{eq:global-available} and~\eqref{eq:global-high-loss} give
+\[
+ D_{0.99999999}(N)>(0.000147859-0.00014634)H_N
+                    =0.000001519\,H_N>0.
+\]
+Finally \(\log(4\cdot10^{18})>42.83\), so the verified binary Goldbach range
+overlaps the first range and supplies \(r=1\) down to \(N=4\).
+\end{proof}
+\end{minipage}\par
