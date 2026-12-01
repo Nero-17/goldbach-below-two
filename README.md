@@ -1,6 +1,6 @@
 # An explicit threshold for $1+1.70$ in Goldbach’s problem and a bound for all even integers
 
-Zihao Guo, Nero Ziyu Li, Zihao Shen, and Ziang Yan · *Our Proof* Project
+Zihao Guo, Nero Ziyu Li, Luo Zhengwang, Zihao Shen, and Ziang Yan · *Our Proof* Project
 
 [Read the paper (PDF)](goldbach-below-two.pdf) · [LaTeX source](paper/arxiv.tex) · [Download the 1.70 certificate](supplements/sieve-170.zip)
 
