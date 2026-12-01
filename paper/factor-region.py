@@ -6,7 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon
 
-b = 0.737365562
+b = 0.699998
 cross = (b / (1 + b), 1 / (1 + b))
 
 plt.rcParams.update({"font.family": "serif", "mathtext.fontset": "stix", "font.size": 11,
