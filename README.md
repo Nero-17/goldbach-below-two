@@ -17,7 +17,7 @@ Starting from Zhu’s twelve-band sieve, the proof uses a signed weight and a se
 
 The all-even proof combines the squarefree representation bounds of Li and Shen, explicit interval estimates, and the verified binary Goldbach range. [Section 4](paper/global.tex) · [Li–Shen preprint](https://zenodo.org/records/24603388) · [Goldbach computation](https://doi.org/10.1090/S0025-5718-2013-02787-1)
 
-Section 5 recalls Chen’s Theorem II for each fixed even shift and derives the case of infinitely many primes $p$ with $p+2=rq$ and $r\le q^{0.699998}$ from Zhu’s Theorem 1.4, with $q$ prime and $r$ equal to 1 or a prime. [Shifted-prime theorem and corollary](paper/shifted-primes.tex)
+Section 5 recalls Chen’s Theorem II for each fixed even shift. For the shift $2$, Runbo Li’s lower bound and Lindong Wei’s rank-three upper sieve give infinitely many primes $p$ with $p+2=rq$ and $r\le q^{0.699998}$, where $q$ is prime and $r$ is 1 or prime. [Proof](paper/shifted-primes.tex) · [Li, Theorem 1.3](https://doi.org/10.59277/mrar.2026.28.78.1.2.39) · [Wei, §6 and Table 1](https://doi.org/10.5281/zenodo.24591257)
 
 ## Verify the 1.70 certificate
 
