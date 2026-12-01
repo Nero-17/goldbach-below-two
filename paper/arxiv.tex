@@ -47,7 +47,7 @@ and a bound for all even integers}
 \author{
   {\normalsize Zihao Guo\textsuperscript{1,2}\quad
     Nero Ziyu Li\textsuperscript{3}\quad
-    Luo Zhengwang\textsuperscript{4}\quad
+    Zhengwang Luo\textsuperscript{4}\quad
     Zihao Shen\textsuperscript{5}\quad
     Ziang Yan\textsuperscript{6}}\\[0.8ex]
   {\footnotesize\begin{tabular}{@{}c@{}}
@@ -60,7 +60,7 @@ and a bound for all even integers}
   \end{tabular}}
 }
 
-\hypersetup{pdfauthor={Zihao Guo, Nero Ziyu Li, Luo Zhengwang, Zihao Shen, Ziang Yan}}
+\hypersetup{pdfauthor={Zihao Guo, Nero Ziyu Li, Zhengwang Luo, Zihao Shen, Ziang Yan}}
 \date{}
 
 \begin{document}
@@ -75,7 +75,7 @@ contact \href{mailto:shenzihao@xregion.ai}{shenzihao@xregion.ai}.
 Zihao Guo (\href{mailto:guozh@gbu.edu.cn}{guozh@gbu.edu.cn}),
 Nero Ziyu Li (\href{mailto:ziyu.li2@unswalumni.com}{ziyu.li2@unswalumni.com}
 and \href{mailto:liziyu@xregion.ai}{liziyu@xregion.ai}),
-Luo Zhengwang (\href{mailto:luozhengwang@stu.scu.edu.cn}{luozhengwang@stu.scu.edu.cn}),
+Zhengwang Luo (\href{mailto:luozhengwang@stu.scu.edu.cn}{luozhengwang@stu.scu.edu.cn}),
 Zihao Shen (\href{mailto:zihao.shen@bnc.ox.ac.uk}{zihao.shen@bnc.ox.ac.uk}),
 Ziang Yan (\href{mailto:zyan@iss.u-tokyo.ac.jp}{zyan@iss.u-tokyo.ac.jp}).}
 \endgroup
@@ -171,6 +171,9 @@ After extraction, run \path{python verify.py} with Python 3.10 or later
 to replay the fixed-weight comparison and the endpoint arithmetically.
 Instructions for recomputing the eight rows from their integration
 input are in its README.
+Section~\ref{sec:shifted-primes} records Chen's companion theorem for
+shifted primes and gives its restricted-factor form for the shift \(2\)
+using Zhu's estimate.
 
  
 \section{Sieve estimates for \texorpdfstring{\(1+1.70\)}{1+1.70}}\label{sec:exponent}
@@ -204,6 +207,7 @@ and sum them with the multiplicities of the sieve weights.
 \input{signed-threshold}
  
 \input{global}
+\input{shifted-primes}
 
 \section*{Use of generative AI}
 OpenAI Codex (GPT-6.2 Astra) assisted in deriving and checking the sieve estimates

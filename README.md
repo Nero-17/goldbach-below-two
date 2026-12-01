@@ -1,6 +1,6 @@
 # An explicit threshold for $1+1.70$ in Goldbach’s problem and a bound for all even integers
 
-Zihao Guo, Nero Ziyu Li, Luo Zhengwang, Zihao Shen, and Ziang Yan · *Our Proof* Project
+Zihao Guo, Nero Ziyu Li, Zhengwang Luo, Zihao Shen, and Ziang Yan · *Our Proof* Project
 
 [Read the paper (PDF)](goldbach-below-two.pdf) · [LaTeX source](paper/arxiv.tex) · [Download the 1.70 certificate](supplements/sieve-170.zip)
 
@@ -16,6 +16,8 @@ Here $E_1(t)=10^t$ and $E_{j+1}(t)=10^{E_j(t)}$. The count $D_b(N)$ counts disti
 Starting from Zhu’s twelve-band sieve, the proof uses a signed weight and a second application of Buchstab’s identity in eight double-marked sums. A separate upper bound controls the excluded semiprimes with $q^{0.699998}<r\le q$. The finite error estimates apply to each even integer above the stated threshold. [Signed weight and eight rows](paper/signed-weights.tex) · [Explicit threshold proof](paper/signed-threshold.tex) · [Zhu’s preprint](https://doi.org/10.5281/zenodo.24690767) · [Dirichlet zero theorem used in the distribution estimates](https://math.mit.edu/~drew/grh/)
 
 The all-even proof combines the squarefree representation bounds of Li and Shen, explicit interval estimates, and the verified binary Goldbach range. [Section 4](paper/global.tex) · [Li–Shen preprint](https://zenodo.org/records/24603388) · [Goldbach computation](https://doi.org/10.1090/S0025-5718-2013-02787-1)
+
+Section 5 recalls Chen’s Theorem II for each fixed even shift and derives the case of infinitely many primes $p$ with $p+2=rq$ and $r\le q^{0.699998}$ from Zhu’s Theorem 1.4, with $q$ prime and $r$ equal to 1 or a prime. [Shifted-prime theorem and corollary](paper/shifted-primes.tex)
 
 ## Verify the 1.70 certificate
 

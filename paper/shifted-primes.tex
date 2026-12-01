@@ -1,0 +1,39 @@
+\section{Chen's theorem for shifted primes}\label{sec:shifted-primes}
+
+In his 1973 paper, Chen considered two sequences. His first theorem
+counts primes \(p\) for which \(N-p\) has at most two prime factors,
+with the even integer \(N\) fixed. In his second theorem the shift
+\(h\) is fixed and the primes \(p\) for which \(p+h\) has at most two
+prime factors are counted up to a variable bound.
+
+\begin{theorem}[Chen {\cite[Theorem~II, p.~158]{chen1973}}]
+\label{thm:chen-shift}
+For each fixed even integer \(h\), there are infinitely many primes \(p\)
+such that \(p+h\) is prime or a product of two primes.
+\end{theorem}
+
+For fixed \(h\ne0\), Chen's quantitative estimate gives
+\[
+ \#\{p\le x : p\ \text{prime},\ p+h>1,\ \Omega(p+h)\le2\}
+ \gg_h \frac{x}{(\log x)^2}
+\]
+for all sufficiently large \(x\), where \(\Omega\) counts prime factors
+with multiplicity. The lower bound tends to infinity. The case \(h=0\)
+follows from the infinitude of primes.
+
+For the shift \(h=2\), Zhu's estimate for the smaller factor gives the
+following consequence at the exponent of Theorem~\ref{thm:signed-pointwise}.
+
+\begin{corollary}\label{cor:shift-two}
+There are infinitely many primes \(p\) for which
+\[
+ p+2=rq,\qquad q\ \text{prime},\qquad
+ r=1\ \text{or}\ r\ \text{prime},\qquad r\le q^{0.699998}.
+\]
+\end{corollary}
+\begin{proof}
+Zhu~\cite[Theorem~1.4]{zhu} gives infinitely many such primes
+with \(r\le q^{0.67292571410666792477}\). Since \(q\ge2\) and
+\(0.67292571410666792477<0.699998\), each of these representations
+satisfies the stated inequality.
+\end{proof}
