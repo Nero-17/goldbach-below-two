@@ -1,67 +1,63 @@
-# 前提清单与消除路线（Premises and elimination roadmap）
+# 前提清单（v1，2026-12-02）
 
-最后更新：2026-12-02。三条主定理都以显式前提 structure 为参数，**不使用 `axiom`**。
-`lake env lean AxiomsCheck.lean` 应只显示 `propext, Classical.choice, Quot.sound`。
+三条主定理都以显式前提 structure 为参数，**不使用 `axiom`**；
+`lake env lean AxiomsCheck.lean` 只显示 `propext, Classical.choice, Quot.sound`。
+形式化模式与 Our-Proof、k2 一致：外部文献结果写成显式前提并注明出处；重数值只在 Lean 内核中验证最紧的一块，其余作为可复现的数值证书。
 
-形式化模式（与 Our-Proof、k2 一致）：
-* 外部文献结果、大规模计算 → 显式前提字段，逐条注明出处；
-* 数值证书 → 导出为 Lean 数据，用 `decide +kernel` 在内核中检查（不用 `native_decide`）；
-* 论文的零点定理 = Dirichlet GRH（Sutherland 核查的 lsernau/grh-lean），作为显式假设
-  `DirichletLNonvanishingRightOfHalf`（`External/ZeroTheorem.lean`，谓词钉住 grh-lean 版本）。
+剩余前提分三类：
+* **A 类：文献外部**。这些是不打算形式化的已发表结果。
+* **B 类：数值证书**。都是有限计算，脚本可以逐字节复现；按 k2 模式，只有最紧的部分进了内核。
+* **C 类：待形式化的解析步骤**。理论骨架已经在 Lean 中，这里只剩写明的这一步。
 
-## 一、已在 Lean 中完整证明
+## 主定理入口
 
-| 内容 | 文件 |
-|---|---|
-| 定义 `D_b, D_{1,2}, B_b, E_j, LiLiu, C_2, C_N, H_N` | `Core/` |
-| 拆分恒等式 `D_b = D_{1,2} − B_b`（半素数唯一分解） | `Core/Split.lean` |
-| `C_2 ≥ 1/2`、`C_2 > 0.65`、`C_N ≥ C_2`、`H_N > 0` | `Core/SingularSeries.lean`、`Analytic/AllEvenC2.lean` |
-| 对数/指数界：`log(500000/349999)` 25 项级数、`log(25/18) < 0.335`、`e^{42.83} < 4·10¹⁸` | `Arithmetic/` |
-| 1.70 最终比较（余量约 5·10⁻¹³）、误差预算 | `Arithmetic/Comparison170.lean`、`ErrorBudget.lean` |
-| 符号权 `w ≤ 18`（25 频带、190 行、350 模式，内核检查） | `Certificates/SignedWeight/` |
-| 190 行汇总 = R、表 1 八行、系数 6.633776680679 由整数收据重建 | `Certificates/Rows170.lean`、`Bad170.lean` |
-| 角积分 `∫ du/(u(1−u)) = log(1/b)` | `Analytic/AngleIntegral.lean` |
-| 全偶数 1,904 格逐格比较（16 块，`decide +kernel`）、覆盖 [42.83, 980]、bridge/半直线单调性 | `Certificates/AllEvenCells/`、`Main/AllEvenCells.lean` |
-| §4 初等引理：奇调和和、`G_*(Q)` 闭式下界 (ae:den)、(ae:loss)、`V_N(z)/C_N` 换算 | `Analytic/AllEven*.lean` |
-| 筛法库（从 k2 移植）：加法/乘法大筛、Selberg Λ²、Buchstab、exp 包络 | `Sieve/` |
-| 算术大筛 `#S ≤ (H+1+Q²)/G(Q)`（含 Montgomery 引理） | `Sieve/LargeSieve/ArithmeticLargeSieve.lean` |
-| §3.1–3.2 分布/transfer 的约 40 个归约与数值引理 | `Distribution/` |
-| 由前提组装三条主定理 | `Main/` |
-
-## 二、仍为前提的部分
-
-### 1+1.699998 显式门槛（`Main/SignedThresholdFine.lean`）
-
-| 字段 | 论文位置 | 性质 | 路线 |
-|---|---|---|---|
-| `Rows170Premises.rough_lower`, `row_lower`（190 行） | §2.6、§3.1–3.2 | 下界筛 + 分布估计 + 四重积分 | 分布层见下；最紧行为 [1]、[0]、[2] |
-| `positive_upper` | §3.5 | 上界筛 + 32,044 角模式 | 进行中：逐模式前提 + Lean 汇总（`Certificates/Pos170/`） |
-| `excluded_upper_angle` | §3.5 | Selberg 上界 + 角积分 | 角积分已证；剩 Selberg 点态上界 |
-| 分布层：`BSLemma3Premise` | §3.1 | GRH 下的素数等差数列区间估计 | 进行中：移植 k2 显式公式 |
-| 分布层：`RoughSWSmallModuliPremise` | §3.1 | GRH + Perron | 计划 WP-2 |
-| 分布层：`DistLocalPremise`（Chan Prop 3.2 型） | §3.1 | **需谱理论**：Γ₀(q) 两尖点的 Kuznetsov、Kim–Sarnak 7/64、Weil/Deligne、谱大筛 | 超出 GRH；作为显式外部前提（`External/Spectral/`，进行中） |
-| 分布层：`TransferPPDeepPremise`, `TransferEulerDeepPremise` | §3.2 | 线性筛叶子 + 组装 | 计划 WP-6、WP-9 |
-
-### 全偶数 1.9996（`Main/AllEvenCells.lean`，`AllEvenCellPremises`）
-
-| 字段 | 性质 | 路线 |
+| 定理 | 文件 | 前提入口 |
 |---|---|---|
-| `goldbach_verified` | Oliveira e Silva–Herzog–Pardi 2014 的 4·10¹⁸ 验证 | 🔒 永久外部 |
-| `avail_first` | Li–Shen Prop 2.1 首格（m = .008） | 由 Our-Proof §2 Lean 结果接入（进行中） |
-| `avail_lower`（其余格）、`bridge_lower` | Li–Shen 每格下界（另一篇论文 + 数值求解） | 🔒 暂作外部 |
-| `halfline_lower` | Li–Shen Prop 3.1 | 改用 Our-Proof §3 Lean（重调常数到 0.0127，需 0.0123）（进行中） |
-| `v_lower`、`den_table` | 有限计算（v(z) 乘积、16 个 `G_*(n)` 表值，n ≤ 1.5·10⁶） | 可在 Lean 中验证 |
-| `exclusion`、`selberg_square`、两个尾部排除 | 大筛 + Lee–Nosal、Rosser–Schoenfeld | 算术大筛已证，剩超水平集积分与长度/余项估计 |
+| 1+1.70 显式门槛 `signed_pointwise_pos` | `Main/SignedThresholdPos.lean` | `Rows170Premises` + `Pos170Premises` + 排除项输入 |
+| 全偶数 1.9996 `all_even_ourProof` | `External/OurProof/Bridges.lean` | GRH + `OurProofPremises` + `AllEvenCellPremises(Fine)` + 4·10¹⁸ 验证 |
+| 移位 2 `shift_two` | `Main/ShiftTwo.lean` | `ShiftTwoPremises` |
 
-### 移位 2（`Main/ShiftTwo.lean`）
+## A 类：文献外部
 
-| 字段 | 来源 |
+| 前提 | 来源 | 用在 |
+|---|---|---|
+| `DirichletLNonvanishingRightOfHalf`（GRH） | lsernau/grh-lean，Sutherland 核查 | 分布层；Our-Proof 的 GRH 类已由它**证出**（`grh_of_nonvanishing`） |
+| `goldbach_verified` | Oliveira e Silva–Herzog–Pardi 2014，4·10¹⁸ | 全偶数 |
+| `wu_lower`、`wei_upper` | Wu, Acta Arith. 114 (2004) Thm 4 的 1.104；Wei 的 3.27 | 移位 2 |
+| `WeilKloostermanBound`、`SpectralData`（Kuznetsov、Kim–Sarnak 7/64、Deligne、谱大筛） | Drappeau 引理 4.3–4.5 等 | 1+1.70 dist-local |
+| `DusartBounds`、`DusartMertensPremise`、`DusartThetaPremise` 等 | Dusart 2018 | 角计数、v(z)、截断（**常数凭记忆转写，需对照原文核对**） |
+| Li–Shen 每格下界 `avail_lower`、`bridge_lower` | Li–Shen 论文 | 全偶数 |
+| `OurProofPremises.section_two` | Our-Proof Lean 4.35 `section_two_under_grh` | 全偶数首格：Lean 已证，但在 4.35 上游工程中 |
+| `OurProofPremises.section_three_sharp` | 我们的上游补丁 `upstream/ourproof-sharp`（4.35，已构建，axioms 干净） | 全偶数半直线（系数 0.0127） |
+
+## B 类：数值证书
+
+| 前提 | 内核中已验证的部分 | 只由脚本检查的部分 |
+|---|---|---|
+| 1+1.70 正部 | 15,629 个正模式 cost 汇总 = positiveCost；20 个子区间 = microCharge | 16,415 个非正模式的权 ≤ 0（`rest_upper`） |
+| 1+1.70 行积分 `encRow`、`encRough` | 190 行汇总 = R | 每行多重积分的包络；计划只在内核中做 [1]、[0]、[2] |
+| 全偶数 `v_band` | 其余 1,686 格的 v(z) 下界 | 218 个格，log z ∈ [12.875, 18] |
+| 全偶数 `den_table` | (ae:den) 闭式下界 | 16 个 G_*(n) 表值，n ≤ 1.5·10⁶ |
+| 正部每模式数据（K、d、local） | 通用定理 `main_of_uniform` | 15,629 组 (Kc, mass) 数据 |
+
+## C 类：待形式化的解析步骤
+
+| 前提 | 状态 |
 |---|---|
-| `wu_lower` | J. Wu, Acta Arith. 114 (2004) Thm 4：π₁,₂(x) ≥ 1.104·Π(x)（已审稿）。不引入 Runbo Li 1.2759，指数放宽为 0.72 |
-| `wei_upper` | Wei 3.27·log(1/b)（Zenodo 预印本） |
+| 小模 RoughSW：`SmoothedRoughCharSumBound` | 正交性、去平滑、数值都已证；只剩围道积分（Perron + Borel–Carathéodory） |
+| dist-local：`SpectralToKernelPremise`（R1）、`DispersionMajorantPremise`（R2） | 拆分已证；R1、R2 是 Chan 附录 A 的主体 |
+| `BSLemma3Premise`（transfer-pp 中的逐点 √x·log x） | §3.1 已改由 GRH 证出；transfer-pp 还需要逐点版本 |
+| transfer-euler：`EulerMainTermInputs` | 线性筛组合与 F/f 主项已证；剩 Mertens 显式误差、V(z) 与 C_BN 比较、F/f 连续性 |
+| 截断：T5、T6、T10 | Markov 步已证（J ≥ 2/5·∏）；剩 CRT 根数、余项和、Euler 乘积比较、部分求和 |
+| 190 行：每行的 `decomp`、`remainder`、`mainTerm` | 通用行定理、线性筛步、标记行的组合约化已证 |
+| 排除项与逐模式：`upper`、`density`（Chan 有序筛系数）、`remainder` | 通用族筛定理已证 |
+| 角计数 `hL`（r > R0 的部分求和） | 分纤维、π 差和 Dusart 代入已证 |
+| 全偶数排除项：`exclusion`、`selberg_square`、两个尾部 | 算术大筛已证；半直线路线已在纸面推导 |
 
-## 三、与 Our-Proof Lean 的关系
+## 已在 Lean 中完整证明（摘要）
 
-方案见 `notes/` 与共享盘 `ourproof-reuse-plan.md`：其 §2 首格直接对应我们的 `avail_first`；
-其 §3 在 log N ≥ 4600 上重调 AP 误差常数链（κ 4.4 → 约 3.855）可得系数约 0.0127，满足半直线需要。
-论文原值 0.0420627 依赖 Our-Proof 中未证明的 `UniformAP`，暂不采用。
+* **核心与组装**：定义、拆分恒等式、C₂ > 0.65、三条主定理的组装，以及 1+1.70 最终比较（余量约 5·10⁻¹³）。
+* **证书**：符号权 ≤ 18；190 行汇总；正部汇总；全偶数 1,904 格比较；1,686 格的 v(z)。
+* **筛法库**：加法、乘法与算术大筛；Selberg Λ² 及对角化；Rosser–Iwaniec/BJS 线性筛（含级数恒等式）；Buchstab 函数。
+* **分布层**：k2 的平滑显式公式；§3.1 素数区间估计（仅用 GRH）；Heath–Brown 恒等式；除数界；约 40 个归约与数值引理。
+* **与 Our-Proof 的衔接**：GRH 桥；6 个对象桥；e^γ 界。

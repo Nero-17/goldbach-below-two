@@ -12,3 +12,5 @@ open GoldbachBelowTwo
 #print axioms GoldbachBelowTwo.OurProof.all_even_ourProof
 #print axioms GoldbachBelowTwo.EulerGamma.exp_gamma_bounds
 #print axioms signed_pointwise_pos
+#print axioms GoldbachBelowTwo.allEvenCellPremises_of_fine'
+#print axioms GoldbachBelowTwo.Lower170.Bridge.linearSieveLowerM_of_fundamental
