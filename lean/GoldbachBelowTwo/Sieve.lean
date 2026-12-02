@@ -1,3 +1,4 @@
+import GoldbachBelowTwo.Sieve.LargeSieve.ArithmeticLargeSieve
 import GoldbachBelowTwo.Sieve.LargeSieve.AdditiveLargeSieve
 import GoldbachBelowTwo.Sieve.LargeSieve.MultiplicativeLargeSieve
 import GoldbachBelowTwo.Sieve.SelbergLambdaSq
@@ -16,4 +17,3 @@ multiplicative large sieve, Selberg `Λ²` upper sieve and diagonalization,
 Selberg `L¹` cancellation / local exclusion, Buchstab functions, and
 exponential enclosures.
 -/
-import GoldbachBelowTwo.Sieve.LargeSieve.ArithmeticLargeSieve
