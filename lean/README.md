@@ -15,11 +15,11 @@ lake env lean AxiomsCheck.lean   # only propext, Classical.choice, Quot.sound
 
 | Lean | Statement | Paper |
 |---|---|---|
-| `signed_pointwise_pos` (`Main/SignedThresholdPos.lean`) | Even $N \ge E_7(14000) \implies D_{0.699998}(N) > (3439258/10^{12})\,H_N$ | Theorem 3.12 ($1+1.70$) |
+| `signed_pointwise_complete` (`Main/SignedThresholdComplete.lean`) | Even $N \ge E_7(14000) \implies D_{0.699998}(N) > (3439258/10^{12})\,H_N$ | Theorem 3.12 ($1+1.70$) |
 | `all_even_ourProof` (`External/OurProof/Bridges.lean`) | Even $N \ge 4 \implies D_{2499/2500}(N) > 0$ | Theorem 4.1 (all even, $1.9996$) |
 | `shift_two` (`Main/ShiftTwo.lean`) | Infinitely many primes $p$ with $p+2 = rq$, $r \le q^{0.72}$ | Corollary 5.2 variant (Wu $1.104$ / Wei $3.27$) |
 
-The coarser entry points `signed_pointwise`, `signed_pointwise_fine`, and `all_even` are also provided.
+The coarser entry points `signed_pointwise`, `signed_pointwise_fine`, `signed_pointwise_pos`, and `all_even` are also provided.
 
 ## Design Principles
 
