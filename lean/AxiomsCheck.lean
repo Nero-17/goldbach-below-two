@@ -11,3 +11,4 @@ open GoldbachBelowTwo
 #print axioms GoldbachBelowTwo.OurProof.halfline_lower_of_ourProof
 #print axioms GoldbachBelowTwo.OurProof.all_even_ourProof
 #print axioms GoldbachBelowTwo.EulerGamma.exp_gamma_bounds
+#print axioms signed_pointwise_pos
