@@ -47,8 +47,8 @@
 | 小模 RoughSW：`SmoothedRoughCharSumBound` | 正交性、去平滑、数值都已证；只剩围道积分（Perron + Borel–Carathéodory） |
 | dist-local：`SpectralToKernelPremise`（R1）、`DispersionMajorantPremise`（R2） | 拆分已证；R1、R2 是 Chan 附录 A 的主体 |
 | `BSLemma3Premise`（transfer-pp 中的逐点 √x·log x） | §3.1 已改由 GRH 证出；transfer-pp 还需要逐点版本 |
-| transfer-euler：`EulerMainTermInputs` | 线性筛组合与 F/f 主项已证；剩 Mertens 显式误差、V(z) 与 C_BN 比较、F/f 连续性 |
-| 截断：T5、T6、T10 | Markov 步已证（J ≥ 2/5·∏）；剩 CRT 根数、余项和、Euler 乘积比较、部分求和 |
+| transfer-euler：`ScalarSlackPremise` | 线性筛、F/f 主项、V(z) 与 C_BN 比较、F/f 连续性都已证；只剩 Rosser–Schoenfeld Mertens（A 类）加上塔高处的标量不等式 |
+| 截断：T5、T6 | T10（两形式 Selberg ≤ 2001·C_N N/(D₁(αL)²)）已**完整证出**，只用 Dusart 上界；T5（ω 递推误差）、T6（∑1/(p−2) 部分求和）待做 |
 | 190 行：每行的 `decomp`、`remainder`、`mainTerm` | 通用行定理、线性筛步、标记行的组合约化已证 |
 | 排除项与逐模式：`upper`、`density`（Chan 有序筛系数）、`remainder` | 通用族筛定理已证 |
 | 角计数 `hL`（r > R0 的部分求和） | 分纤维、π 差和 Dusart 代入已证 |
