@@ -52,6 +52,11 @@ def E : ℕ → ℕ → ℕ
 /-- Factor exponent of the explicit-threshold theorem: `b = 0.699998 = 349999/500000`. -/
 noncomputable def b170 : ℝ := 349999 / 500000
 
+/-- Factor exponent of the shift-two corollary in this formalization: `b = 18/25 = 0.72`.
+The paper's Corollary 5.2 uses `0.699998`, which needs Runbo Li's constant `1.2759`; we
+instead use Wu's published constant `1.104` (Acta Arith. 114 (2004), Thm 4). -/
+noncomputable def bShift : ℝ := 18 / 25
+
 /-- Factor exponent of the all-even theorem: `b = 2499/2500`. -/
 noncomputable def bAll : ℝ := 2499 / 2500
 

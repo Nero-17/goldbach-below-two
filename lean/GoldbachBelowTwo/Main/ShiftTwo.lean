@@ -4,7 +4,9 @@ import GoldbachBelowTwo.External.Premises
 import GoldbachBelowTwo.Arithmetic.LogBounds
 
 /-!
-# Corollary 5.2: infinitely many primes `p` with `p + 2 = r q`, `r ≤ q^{0.699998}`
+# Corollary 5.2 (variant): infinitely many primes `p` with `p + 2 = r q`, `r ≤ q^{0.72}`
+
+Uses Wu's 1.104 instead of Runbo Li's 1.2759; see `ShiftTwoPremises`.
 -/
 
 open Real Filter
@@ -12,9 +14,9 @@ open Real Filter
 namespace GoldbachBelowTwo
 
 open Classical in
-/-- `#{p ≤ x : p prime, FactorOK b170 (p + 2)}`. -/
+/-- `#{p ≤ x : p prime, FactorOK bShift (p + 2)}`. -/
 noncomputable def goodCount (x : ℕ) : ℕ :=
-  ((Finset.range (x + 1)).filter (fun p => p.Prime ∧ FactorOK b170 (p + 2))).card
+  ((Finset.range (x + 1)).filter (fun p => p.Prime ∧ FactorOK bShift (p + 2))).card
 
 theorem chenCount_le_good_add_wedge (x : ℕ) : chenCount x ≤ goodCount x + wedgeCount x := by
   classical
@@ -23,7 +25,7 @@ theorem chenCount_le_good_add_wedge (x : ℕ) : chenCount x ≤ goodCount x + we
   intro p hp
   rw [Finset.mem_filter] at hp
   rw [Finset.mem_union, Finset.mem_filter, Finset.mem_filter]
-  rcases (twoFactor_iff b170 (p + 2)).1 hp.2.2 with h | h
+  rcases (twoFactor_iff bShift (p + 2)).1 hp.2.2 with h | h
   · exact Or.inl ⟨hp.1, hp.2.1, h⟩
   · exact Or.inr ⟨hp.1, hp.2.1, h⟩
 
@@ -46,13 +48,13 @@ theorem U_real_tendsto :
 theorem U_tendsto : Tendsto U atTop atTop :=
   U_real_tendsto.comp tendsto_natCast_atTop_atTop
 
-/-- `1.2759 - 3.27 log(1/b) > 0.04965`. -/
-theorem shift_two_margin : (4965 / 100000 : ℝ) < 12759 / 10000 - 327 / 100 * Real.log (1 / b170) := by
-  have := log_inv_b170_lt
+/-- `1.104 - 3.27 log(1/b) > 0.00855` for `b = 0.72`. -/
+theorem shift_two_margin : (855 / 100000 : ℝ) < 1104 / 1000 - 327 / 100 * Real.log (1 / bShift) := by
+  have := log_inv_bShift_lt
   linarith
 
 theorem shift_two (P : ShiftTwoPremises) :
-    Set.Infinite {p : ℕ | p.Prime ∧ FactorOK b170 (p + 2)} := by
+    Set.Infinite {p : ℕ | p.Prime ∧ FactorOK bShift (p + 2)} := by
   classical
   intro hfin
   set K := hfin.toFinset.card with hK
@@ -65,14 +67,14 @@ theorem shift_two (P : ShiftTwoPremises) :
     rw [Set.Finite.mem_toFinset]
     exact hp.2
   have hε : (0 : ℝ) < 1 / 100000 := by norm_num
-  have hev := ((P.li_lower _ hε).and (P.wei_upper _ hε)).and
-    (U_tendsto.eventually_ge_atTop (100 * ((K : ℝ) + 1)))
+  have hev := ((P.wu_lower).and (P.wei_upper _ hε)).and
+    (U_tendsto.eventually_ge_atTop (200 * ((K : ℝ) + 1)))
   obtain ⟨x, ⟨hli, hwei⟩, hU⟩ := hev.exists
   have hchen : (chenCount x : ℝ) ≤ goodCount x + wedgeCount x := by
     exact_mod_cast chenCount_le_good_add_wedge x
   have hg : (goodCount x : ℝ) ≤ K := by exact_mod_cast hgood x
   have hm := shift_two_margin
-  have hm' : 0 ≤ (12759 / 10000 - 327 / 100 * Real.log (1 / b170) - 2 / 100000 - 1 / 100) := by
+  have hm' : 0 ≤ (1104 / 1000 - 327 / 100 * Real.log (1 / bShift) - 1 / 100000 - 1 / 200) := by
     linarith
   have hU0 : 0 ≤ U x := by
     have : (0 : ℝ) ≤ K := Nat.cast_nonneg K

@@ -15,7 +15,7 @@ Main theorems (`GoldbachBelowTwo/Main/`):
 |---|---|
 | `signed_pointwise (P : SignedSievePremises)` : even `N ≥ E_7(14000)` ⇒ `D_{0.699998}(N) > (3439258/10^12) H_N` | Thm 3.12 |
 | `all_even (P : AllEvenPremises)` : even `N ≥ 4` ⇒ `D_{2499/2500}(N) > 0` | Thm 4.1 |
-| `shift_two (P : ShiftTwoPremises)` : infinitely many primes `p` with `p+2 = rq`, `r ≤ q^{0.699998}` | Cor 5.2 |
+| `shift_two (P : ShiftTwoPremises)` : infinitely many primes `p` with `p+2 = rq`, `r ≤ q^{0.72}` | Cor 5.2 variant (Wu 1.104 instead of Runbo Li 1.2759) |
 
 Analytic and external inputs are explicit premise structures in `External/Premises.lean`
 (no `axiom`); everything else — definitions, the splitting identity, `C_2 ≥ 1/2`, the

@@ -43,4 +43,13 @@ theorem log_inv_b170_lt : Real.log (1 / b170) < 3 / 8 := by
   have : (500000 / 349999 : ℝ) < 1 + 3 / 8 + (3 / 8) ^ 2 / 2 := by norm_num
   linarith
 
+/-- `log (1/bShift) = log (25/18) < 0.335`, from the cubic Taylor lower bound for `exp`. -/
+theorem log_inv_bShift_lt : Real.log (1 / bShift) < 335 / 1000 := by
+  have h1 : (1 : ℝ) / bShift = 25 / 18 := by unfold bShift; norm_num
+  rw [h1, Real.log_lt_iff_lt_exp (by norm_num)]
+  have h := Real.sum_le_exp_of_nonneg (x := (335 / 1000 : ℝ)) (by norm_num) 4
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial] at h
+  norm_num at h
+  linarith
+
 end GoldbachBelowTwo

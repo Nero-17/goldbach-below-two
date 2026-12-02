@@ -10,7 +10,7 @@
 | `D_b, D_{1,2}, B_b, E_j, LiLiu` 的定义 | `Core/Defs.lean` |
 | (1.1) `D_b(N) = D_{1,2}(N) − B_b(N)`（半素数唯一分解） | `Core/Split.lean` |
 | `C_2 ≥ 1/2`、`C_N ≥ C_2`、`H_N > 0` | `Core/SingularSeries.lean` |
-| `log(500000/349999)` 的 25 项级数上界；`log(1/b) < 3/8` | `Arithmetic/LogBounds.lean` |
+| `log(500000/349999)` 的 25 项级数上界；`log(25/18) < 0.335` | `Arithmetic/LogBounds.lean` |
 | `e^{42.83} < 4·10^18` | `Arithmetic/ExpBounds.lean` |
 | 误差预算 `2e-5 + 1e-6 + 3e-7·739.3281823/18 < 1/25000` | `Arithmetic/ErrorBudget.lean` |
 | 最终比较 `prelog − 6.633776680679·log(500000/349999) > 3439258/10^12`（余量约 5·10⁻¹³） | `Arithmetic/Comparison170.lean` |
@@ -27,7 +27,7 @@
 | `AllEvenPremises.goldbach_verified` | §4 | 外部计算（Oliveira e Silva–Herzog–Pardi 2014） | 不可行（4·10^18 规模计算），保留为外部前提 |
 | `AllEvenPremises.cells` | §4.1（1,904 格） | 依赖 Li–Shen 下界 + 大筛 + 有限比较 | 中高：比较不等式 (ae:comparison) 是有限的初等数值，可先把 Li–Shen 的 `m, log z` 作为更细的前提、把 1,904 格比较搬进 Lean |
 | `AllEvenPremises.bridge`, `half_line` | §4.2 | Li–Shen Prop. 3.1 + 大筛（Montgomery–Vaughan） | 中高：大筛在 Mathlib 中尚无，需新写 |
-| `ShiftTwoPremises.li_lower` | §5 | Runbo Li Thm 1.3 | 外部文献结果 |
+| `ShiftTwoPremises.wu_lower` | §5（替代 Runbo Li Thm 1.3） | J. Wu, Acta Arith. 114 (2004) Thm 4：π₁,₂(x) ≥ 1.104·Π(x) | 外部文献结果（已审稿）。Runbo Li 的 1.2759 按用户决定不引入，因此指数从 0.699998 放宽到 0.72 |
 | `ShiftTwoPremises.wei_upper` | §5 | Wei §6、表 1 | 外部文献结果 |
 
 ## 建议的下一步（第二、三阶段）

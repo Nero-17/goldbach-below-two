@@ -19,7 +19,7 @@ dependency is visible in the statement.
 | `AllEvenPremises.goldbach_verified` | §4 | Oliveira e Silva–Herzog–Pardi 2014 |
 | `AllEvenPremises.cells` | §4.1, 1904 cells on `[42.83, 980]` | Li–Shen Prop. 2.1/§4; `Q148-R015` |
 | `AllEvenPremises.bridge`, `half_line` | §4.2 | `triangular-bridge.tex`; Li–Shen Prop. 3.1 |
-| `ShiftTwoPremises.li_lower` | §5 | Runbo Li, Thm 1.3 |
+| `ShiftTwoPremises.wu_lower` | §5 (replaces Runbo Li Thm 1.3) | J. Wu, Acta Arith. 114 (2004), Thm 4 |
 | `ShiftTwoPremises.wei_upper` | §5 | Wei, §6 (6.1), Table 1 (`K_3`) |
 -/
 
@@ -87,19 +87,25 @@ noncomputable def chenCount (x : ℕ) : ℕ :=
   ((Finset.range (x + 1)).filter (fun p => p.Prime ∧ TwoFactor (p + 2))).card
 
 open Classical in
-/-- `#{p ≤ x : p prime, p + 2 = r q with primes q^b < r ≤ q}`, `b = 0.699998`. -/
+/-- `#{p ≤ x : p prime, p + 2 = r q with primes q^b < r ≤ q}`, `b = bShift = 0.72`. -/
 noncomputable def wedgeCount (x : ℕ) : ℕ :=
-  ((Finset.range (x + 1)).filter (fun p => p.Prime ∧ Excluded b170 (p + 2))).card
+  ((Finset.range (x + 1)).filter (fun p => p.Prime ∧ Excluded bShift (p + 2))).card
 
 /-- The unit `2 C_2 x / (log x)^2` of §5. -/
 noncomputable def U (x : ℕ) : ℝ := 2 * C2 * x / (Real.log x) ^ 2
 
-/-- Premises for Corollary 5.2 (shift two). -/
+/-- Premises for Corollary 5.2 (shift two), at `b = bShift = 0.72`.
+
+Runbo Li's constant `1.2759` is deliberately not used (user decision 2026-12-02: its
+correctness is in doubt). Wu's refereed `π_{1,2}(x) ≥ 1.104 Π(x)`, `Π(x) = 2 C_2 x/(log x)^2`,
+suffices for `b = 0.72` since `3.27 · log(25/18) < 3.27 · 0.335 < 1.104`. -/
 structure ShiftTwoPremises : Prop where
-  /-- Runbo Li, Theorem 1.3: lower bound `1.2759` for `Ω(p+2) ≤ 2`. -/
-  li_lower : ∀ ε : ℝ, 0 < ε → ∀ᶠ x : ℕ in atTop, (12759 / 10000 - ε) * U x ≤ chenCount x
-  /-- Wei, §6 (6.1) and Table 1: rank-three upper sieve for the wedge `q^b < r ≤ q`. -/
+  /-- J. Wu, *Chen's double sieve, Goldbach's conjecture and the twin prime problem*,
+  Acta Arith. 114 (2004), Theorem 4: `π_{1,2}(x) ≥ 1.104 Π(x)` for large `x`. -/
+  wu_lower : ∀ᶠ x : ℕ in atTop, (1104 / 1000) * U x ≤ chenCount x
+  /-- Wei, §6 (6.1) and Table 1: rank-three upper sieve for the wedge `q^b < r ≤ q`
+  (valid for `b/(1+b) > 1/3`). -/
   wei_upper : ∀ ε : ℝ, 0 < ε → ∀ᶠ x : ℕ in atTop,
-    (wedgeCount x : ℝ) ≤ (327 / 100 * Real.log (1 / b170) + ε) * U x
+    (wedgeCount x : ℝ) ≤ (327 / 100 * Real.log (1 / bShift) + ε) * U x
 
 end GoldbachBelowTwo
