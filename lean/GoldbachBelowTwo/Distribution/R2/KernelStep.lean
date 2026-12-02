@@ -27,6 +27,6 @@ def KernelReductionPremise (ψ : ℝ → ℝ) : Prop :=
   KernelBound ψ → WeilKloostermanBound →
     ∀ σ κ c₀ A B : ℝ, AdmissibleParams σ κ c₀ A B →
       ErrorMajorant σ κ c₀ A B (fun N _ U V Q S R α _ _ γ₂ γ₃ =>
-        Scong ψ N U V Q S R α γ₂ γ₃ - S3zero ψ U V Q S R α γ₂ γ₃)
+        Scong ψ N U V Q S R α γ₂ γ₃ - S3zero ψ N U V Q S R α γ₂ γ₃)
 
 end GoldbachBelowTwo.Distribution.R2

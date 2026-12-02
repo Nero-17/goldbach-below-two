@@ -2106,7 +2106,7 @@ private lemma card_innerPairs_mul_eq_le (S R : ℝ) {m : ℕ} (hm : 0 < m) :
     exact Finset.card_le_card hsub
   exact_mod_cast hcard
 
-private lemma S3zero_sub_Mgram_split_bound {ψ : ℝ → ℝ} (hψ : Bump ψ) {U V Q S R : ℝ}
+private lemma S3zero_sub_Mgram_split_bound {ψ : ℝ → ℝ} (hψ : Bump ψ) {N : ℕ} {U V Q S R : ℝ}
     {α γ₂ γ₃ : ℕ → ℝ} (hU : 1 / 2 < U) (hV : 1 / 2 < V) (hQ : 1 / 2 < Q)
     (hS : 1 / 2 < S) (hR : 1 / 2 < R)
     (hα : ∀ n, |α n| ≤ 1) (hγ₂ : ∀ n, |γ₂ n| ≤ 1) (hγ₃ : ∀ n, |γ₃ n| ≤ 1)
@@ -2114,7 +2114,7 @@ private lemma S3zero_sub_Mgram_split_bound {ψ : ℝ → ℝ} (hψ : Bump ψ) {U
     let Nsr := ⌊4 * S * R⌋₊
     let Hsr := 1 + Real.log (max 1 (Nsr : ℝ))
     let M := ⌊5 * Q / 2⌋₊ * Kcut
-    |S3zero ψ U V Q S R α γ₂ γ₃ - Mgram ψ U V Q S R α γ₂ γ₃| ≤
+    |S3zero ψ N U V Q S R α γ₂ γ₃ - Mgram ψ N U V Q S R α γ₂ γ₃| ≤
       120 * V * U ^ 2 / Q * WP57.divD 2 (1 / 2) * (Kcut : ℝ) ^ (-(1 / 2 : ℝ)) * Hsr ^ 4 +
       30 * V * U * Hsr ^ 8 +
       (4 * V / Q) * Hsr * ∑ m ∈ Icc 1 Nsr, (tau m ^ 3 / (m : ℝ)) *
@@ -2145,7 +2145,7 @@ private lemma S3zero_sub_Mgram_split_bound {ψ : ℝ → ℝ} (hψ : Bump ψ) {U
     have : (k.1 : ℝ) * (k.2 : ℝ) < (2 * S) * (2 * R) :=
       mul_lt_mul'' hs.2.2 hr.2.2 (Nat.cast_nonneg _) (Nat.cast_nonneg _)
     linarith
-  have hstep1 : |S3zero ψ U V Q S R α γ₂ γ₃ - Mgram ψ U V Q S R α γ₂ γ₃| ≤
+  have hstep1 : |S3zero ψ N U V Q S R α γ₂ γ₃ - Mgram ψ N U V Q S R α γ₂ γ₃| ≤
       2 * V * ∑ q ∈ Qsupp, ∑ m₁ ∈ Icc 1 Nsr, ∑ m₂ ∈ Icc 1 Nsr,
         tau m₁ * tau m₂ *
           ((1 / (Nat.lcm (q * m₁) (q * m₂) : ℝ)) *
@@ -2153,9 +2153,11 @@ private lemma S3zero_sub_Mgram_split_bound {ψ : ℝ → ℝ} (hψ : Bump ψ) {U
               Real.sqrt (apVar U α (q * Nat.gcd m₁ m₂) m₂))) := by
     unfold S3zero Mgram
     rw [← Finset.sum_sub_distrib]
-    calc |∑ q ∈ Icc 1 ⌊5 * Q / 2⌋₊, _|
-        ≤ ∑ q ∈ Icc 1 ⌊5 * Q / 2⌋₊, |_| := Finset.abs_sum_le_sum_abs _ _
-      _ ≤ ∑ q ∈ Qsupp,
+    refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
+    refine le_trans (Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+      (fun _ _ _ => abs_nonneg _)) ?_
+    calc ∑ q ∈ Icc 1 ⌊5 * Q / 2⌋₊, _
+        ≤ ∑ q ∈ Qsupp,
             2 * V * ∑ m₁ ∈ Icc 1 Nsr, ∑ m₂ ∈ Icc 1 Nsr,
               tau m₁ * tau m₂ *
                 ((1 / (Nat.lcm (q * m₁) (q * m₂) : ℝ)) *
@@ -3204,13 +3206,13 @@ theorem varianceMain_of_bump {ψ : ℝ → ℝ} (hψ : Bump ψ) : VarianceMainPr
   by_cases hαne : ∃ n ∈ dyadic U, α n ≠ 0
   swap
   · push Not at hαne
-    have hS3z : S3zero ψ U V Q S R α γ₂ γ₃ = 0 := by
+    have hS3z : S3zero ψ N U V Q S R α γ₂ γ₃ = 0 := by
       unfold S3zero
       refine Finset.sum_eq_zero fun q _ => mul_eq_zero_of_right _ ?_
       refine Finset.sum_eq_zero fun k₁ _ => Finset.sum_eq_zero fun k₂ _ =>
         Finset.sum_eq_zero fun n₁ hn₁ => Finset.sum_eq_zero fun n₂ _ => ?_
       rw [hαne n₁ hn₁]; ring
-    have hMgz : Mgram ψ U V Q S R α γ₂ γ₃ = 0 := by
+    have hMgz : Mgram ψ N U V Q S R α γ₂ γ₃ = 0 := by
       unfold Mgram
       refine Finset.sum_eq_zero fun q _ => mul_eq_zero_of_right _ ?_
       refine Finset.sum_eq_zero fun k₁ _ => Finset.sum_eq_zero fun k₂ _ =>
@@ -3454,7 +3456,7 @@ theorem varianceMain_of_bump {ψ : ℝ → ℝ} (hψ : Bump ψ) : VarianceMainPr
             (mul_le_mul_of_nonneg_left hm3 (by positivity))
       _ = 4 * U ^ 2 * H ^ 40 * Lx ^ (3 * P₀ - 2 * b) +
           (72 * U ^ 2 * x ^ (-(σ / 2)) + 96 * Real.pi * U ^ 2 * Lx ^ (-P₀)) * H ^ 10 := by ring
-  have hS3_err := S3zero_sub_Mgram_split_bound hψ hU hV hQ hS hR'
+  have hS3_err := S3zero_sub_Mgram_split_bound hψ (N := N) hU hV hQ hS hR'
     hSeq.α_bound hSeq.γ₂_bound hSeq.γ₃_bound hKcut1
   have hKcut_inv : (Kcut : ℝ) ^ (-(1 / 2 : ℝ)) ≤ 2 * x ^ (-(σ / 4)) := by
     have h1 : (Kcut : ℝ) ^ (-(1 / 2 : ℝ)) ≤ (x ^ (σ / 2) / 2) ^ (-(1 / 2 : ℝ)) :=
@@ -3473,7 +3475,7 @@ theorem varianceMain_of_bump {ψ : ℝ → ℝ} (hψ : Bump ψ) : VarianceMainPr
       _ ≤ 2 * x ^ (-(σ / 4)) := mul_le_mul_of_nonneg_right h2le (by positivity)
   have hHsr0 : 0 ≤ 1 + Real.log (max 1 (Nsr : ℝ)) := by
     have := Real.log_nonneg (le_max_left (1 : ℝ) (Nsr : ℝ)); linarith
-  have htotal_err : |S3zero ψ U V Q S R α γ₂ γ₃ - Mgram ψ U V Q S R α γ₂ γ₃| ≤
+  have htotal_err : |S3zero ψ N U V Q S R α γ₂ γ₃ - Mgram ψ N U V Q S R α γ₂ γ₃| ≤
       240 * V * U ^ 2 / Q * D2 * x ^ (-(σ / 4)) * H ^ 4 +
       30 * V * U * H ^ 8 +
       16 * V * U ^ 2 / Q * H ^ 41 * Lx ^ (3 * P₀ - 2 * b) +

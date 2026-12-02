@@ -591,17 +591,44 @@ def KlInfOnePoissonEq : Prop :=
   ∀ (z c : ℕ) (m n : ℤ), 0 < c → c.Coprime z →
     klInfOne z m n c = e ((n : ℝ) / z) * poissonKl n z c m
 
-/-- Local `L²` integrability of Eisenstein Fourier coefficients on compact intervals `[-T, T]`
-(omitted from `SpectralData` in `Kuznetsov.lean`, required by Mathlib's Bochner integral to
-apply Cauchy–Schwarz and monotonicity on dyadic shells). -/
+/-- Local `L²` membership (`MemLp _ 2`) of Eisenstein Fourier coefficients on compact intervals
+`[-T, T]` (omitted from `SpectralData` in `Kuznetsov.lean`, required by Mathlib's Bochner integral
+to apply Cauchy–Schwarz and monotonicity on dyadic shells for finite linear combinations). -/
 def EisLocalL2 : Prop :=
   ∀ (z : ℕ) (D : SpectralData z) (d : Fin D.nE) (𝔠 : Cusp) (m : ℤ) (T : ℝ),
-    0 ≤ T → IntegrableOn (fun s => ‖D.ρE d 𝔠 m s‖ ^ 2) (Set.Icc (-T) T)
+    0 ≤ T → MemLp (D.ρE d 𝔠 m) 2 (volume.restrict (Set.Icc (-T) T))
+
+/-- Properly parenthesized Kuznetsov identities (`Kuznetsov.lean` lines 140 & 150 currently
+write `∑ d, ∫ s, Ed d s + ∑' j, M j` without parentheses around `∑ d, ∫ s, Ed d s`, which Lean 4
+parses as `∑ d, ∫ s, (Ed d s + ∑' j, M j)` because `∫` has lower precedence than `+`).
+Once those two parentheses are added to `Kuznetsov.lean`, `KuznetsovParens` holds by `D.kuznetsov_same`
+and `D.kuznetsov_opp`. -/
+def KuznetsovParens : Prop :=
+  ∀ (z : ℕ) (D : SpectralData z) (φ : ℝ → ℂ), KuzTest φ → ∀ m n : ℕ, 0 < m → 0 < n →
+    let w : ℂ := (Real.sqrt ((m : ℝ) * n) : ℂ)
+    let Ms := fun j => plusTransform φ (D.t j) * w / Complex.cosh (Real.pi * D.t j) *
+      (starRingEnd ℂ) (D.ρ j Cusp.inf m) * D.ρ j Cusp.one n
+    let Hk := fun k : ℕ => if 0 < k ∧ Even k then
+      ∑ f : Fin (D.dimH k), holoTransform φ k * (Real.Gamma k : ℂ) * w *
+        (starRingEnd ℂ) (D.ρH k f Cusp.inf m) * D.ρH k f Cusp.one n else 0
+    let Eds := fun (d : Fin D.nE) (s : ℝ) => (1 / (4 * Real.pi) : ℝ) *
+      (plusTransform φ s * w / Complex.cosh (Real.pi * s) *
+        (starRingEnd ℂ) (D.ρE d Cusp.inf m s) * D.ρE d Cusp.one n s)
+    let Mo := fun j => minusTransform φ (D.t j) * w / Complex.cosh (Real.pi * D.t j) *
+      (starRingEnd ℂ) (D.ρ j Cusp.inf m) * D.ρ j Cusp.one (-(n : ℤ))
+    let Edo := fun (d : Fin D.nE) (s : ℝ) => (1 / (4 * Real.pi) : ℝ) *
+      (minusTransform φ s * w / Complex.cosh (Real.pi * s) *
+        (starRingEnd ℂ) (D.ρE d Cusp.inf m s) * D.ρE d Cusp.one (-(n : ℤ)) s)
+    (Summable Ms ∧ Summable Hk ∧ (∀ d, Integrable (Eds d)) ∧
+      HasSum (kuzGeomTerm z φ m n) ((∑' k, Hk k) + (∑ d, ∫ s, Eds d s) + (∑' j, Ms j))) ∧
+    (Summable Mo ∧ (∀ d, Integrable (Edo d)) ∧
+      HasSum (kuzGeomTerm z φ m (-(n : ℤ))) ((∑ d, ∫ s, Edo d s) + (∑' j, Mo j)))
 
 /-- Complete bundle of narrow analytic hypotheses isolated from the MidFreq reduction. -/
 structure MidFreqAnalyticHyp : Prop where
   bessel : BesselTransformBounds
   klEq : KlInfOnePoissonEq
   eisL2 : EisLocalL2
+  kuzParens : KuznetsovParens
 
 end GoldbachBelowTwo.Spectral.R1b.MidFreq

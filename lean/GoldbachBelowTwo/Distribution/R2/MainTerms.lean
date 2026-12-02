@@ -37,9 +37,9 @@ open GoldbachBelowTwo.Distribution GoldbachBelowTwo.Distribution.SpectralSplit
 /-- `h₀ = ∫ ψ`. -/
 noncomputable def psiMass (ψ : ℝ → ℝ) : ℝ := ∫ t, ψ t
 
-/-- The common (Gram) main term. -/
-noncomputable def Mgram (ψ : ℝ → ℝ) (U V Q S R : ℝ) (α γ₂ γ₃ : ℕ → ℝ) : ℝ :=
-  ∑ q ∈ Icc 1 ⌊5 * Q / 2⌋₊, ψ (q / Q) *
+/-- The common (Gram) main term (restricted to `(q, N) = 1`). -/
+noncomputable def Mgram (ψ : ℝ → ℝ) (N : ℕ) (U V Q S R : ℝ) (α γ₂ γ₃ : ℕ → ℝ) : ℝ :=
+  ∑ q ∈ smoothQ N Q, ψ (q / Q) *
     ∑ k₁ ∈ innerPairs S R, ∑ k₂ ∈ innerPairs S R, ∑ n₁ ∈ dyadic U, ∑ n₂ ∈ dyadic U,
       (γ₂ k₁.1 * γ₃ k₁.2 * α n₁) * (γ₂ k₂.1 * γ₃ k₂.2 * α n₂) *
         (mainInd n₁ (q * k₁.1 * k₁.2) * mainInd n₂ (q * k₂.1 * k₂.2) *
@@ -47,9 +47,9 @@ noncomputable def Mgram (ψ : ℝ → ℝ) (U V Q S R : ℝ) (α γ₂ γ₃ : �
             (Nat.lcm (q * k₁.1 * k₁.2) (q * k₂.1 * k₂.2) : ℝ)))
 
 open Classical in
-/-- The Poisson zero frequency of `S_cong`. -/
-noncomputable def S3zero (ψ : ℝ → ℝ) (U V Q S R : ℝ) (α γ₂ γ₃ : ℕ → ℝ) : ℝ :=
-  ∑ q ∈ Icc 1 ⌊5 * Q / 2⌋₊, ψ (q / Q) *
+/-- The Poisson zero frequency of `S_cong` (restricted to `(q, N) = 1`). -/
+noncomputable def S3zero (ψ : ℝ → ℝ) (N : ℕ) (U V Q S R : ℝ) (α γ₂ γ₃ : ℕ → ℝ) : ℝ :=
+  ∑ q ∈ smoothQ N Q, ψ (q / Q) *
     ∑ k₁ ∈ innerPairs S R, ∑ k₂ ∈ innerPairs S R, ∑ n₁ ∈ dyadic U, ∑ n₂ ∈ dyadic U,
       (γ₂ k₁.1 * γ₃ k₁.2 * α n₁) * (γ₂ k₂.1 * γ₃ k₂.2 * α n₂) *
         (if n₁.Coprime (q * k₁.1 * k₁.2) ∧ n₂.Coprime (q * k₂.1 * k₂.2) ∧
@@ -76,19 +76,19 @@ def ErrorMajorant (σ κ c₀ A B : ℝ) (err : InstanceQty) : Prop :=
 /-- **Residual (3a): `S_main ≈ Mgram`** (smoothing / counting error). -/
 def SmoothingMainPremise (ψ : ℝ → ℝ) : Prop :=
   ∀ σ κ c₀ A B : ℝ, AdmissibleParams σ κ c₀ A B →
-    ErrorMajorant σ κ c₀ A B (fun _ _ U V Q S R α _ _ γ₂ γ₃ =>
-      Smain ψ U V Q S R α γ₂ γ₃ - Mgram ψ U V Q S R α γ₂ γ₃)
+    ErrorMajorant σ κ c₀ A B (fun N _ U V Q S R α _ _ γ₂ γ₃ =>
+      Smain ψ N U V Q S R α γ₂ γ₃ - Mgram ψ N U V Q S R α γ₂ γ₃)
 
 /-- **Residual (3b): `S_cross ≈ Mgram`.** -/
 def CrossMainPremise (ψ : ℝ → ℝ) : Prop :=
   ∀ σ κ c₀ A B : ℝ, AdmissibleParams σ κ c₀ A B →
     ErrorMajorant σ κ c₀ A B (fun N _ U V Q S R α _ _ γ₂ γ₃ =>
-      Scross ψ N U V Q S R α γ₂ γ₃ - Mgram ψ U V Q S R α γ₂ γ₃)
+      Scross ψ N U V Q S R α γ₂ γ₃ - Mgram ψ N U V Q S R α γ₂ γ₃)
 
 /-- **Residual (3c): the principal variance `S3zero - Mgram`** (uses `dist-aux`). -/
 def VarianceMainPremise (ψ : ℝ → ℝ) : Prop :=
   ∀ σ κ c₀ A B : ℝ, AdmissibleParams σ κ c₀ A B →
-    ErrorMajorant σ κ c₀ A B (fun _ _ U V Q S R α _ _ γ₂ γ₃ =>
-      S3zero ψ U V Q S R α γ₂ γ₃ - Mgram ψ U V Q S R α γ₂ γ₃)
+    ErrorMajorant σ κ c₀ A B (fun N _ U V Q S R α _ _ γ₂ γ₃ =>
+      S3zero ψ N U V Q S R α γ₂ γ₃ - Mgram ψ N U V Q S R α γ₂ γ₃)
 
 end GoldbachBelowTwo.Distribution.R2

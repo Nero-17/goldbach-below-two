@@ -52,6 +52,16 @@ pdflatex -halt-on-error main.tex
 
 The output is `paper/main.pdf`. The [figure source](paper/factor-region.py) uses Matplotlib.
 
+## Lean 4 formalization
+
+A Lean 4.36 formalization of the main theorems, sieve library, distribution estimates, and kernel-checked certificates lives in [`lean/`](lean/README.md). To build and check axioms:
+
+~~~sh
+cd lean
+lake build
+lake env lean AxiomsCheck.lean
+~~~
+
 ## Use of generative AI
 
 OpenAI Codex (GPT-6.2 Astra) assisted in deriving and checking the sieve estimates for the explicit threshold and the all-even theorem. It also helped the authors implement and test the numerical certificates and prepare the manuscript.

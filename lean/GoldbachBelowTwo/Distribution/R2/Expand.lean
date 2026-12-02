@@ -25,10 +25,10 @@ namespace GoldbachBelowTwo.Distribution.R2
 
 open GoldbachBelowTwo.Distribution
 
-/-- Congruence part `C(q,m)`. -/
+/-- Congruence part `C(q,m)` (with equal products `n * m = N` excluded). -/
 noncomputable def congPart (N : ℕ) (U S R : ℝ) (α γ₂ γ₃ : ℕ → ℝ) (q m : ℕ) : ℝ :=
   ∑ sr ∈ innerPairs S R, γ₂ sr.1 * γ₃ sr.2 *
-    ∑ n ∈ dyadic U, α n * congInd N (n * m) (q * sr.1 * sr.2)
+    ∑ n ∈ dyadic U, α n * congIndNe N (n * m) (q * sr.1 * sr.2)
 
 /-- Expected part `M(q,m)`. -/
 noncomputable def mainPart (U S R : ℝ) (α γ₂ γ₃ : ℕ → ℝ) (q m : ℕ) : ℝ :=
@@ -46,19 +46,19 @@ theorem dispInner_eq (N : ℕ) (U S R : ℝ) (α γ₂ γ₃ : ℕ → ℝ) (q m
   ring
 
 noncomputable def Scong (ψ : ℝ → ℝ) (N : ℕ) (U V Q S R : ℝ) (α γ₂ γ₃ : ℕ → ℝ) : ℝ :=
-  ∑ qm ∈ smoothPairs Q V, outerWeight ψ Q V qm * congPart N U S R α γ₂ γ₃ qm.1 qm.2 ^ 2
+  ∑ qm ∈ smoothPairs N Q V, outerWeight ψ Q V qm * congPart N U S R α γ₂ γ₃ qm.1 qm.2 ^ 2
 
 noncomputable def Scross (ψ : ℝ → ℝ) (N : ℕ) (U V Q S R : ℝ) (α γ₂ γ₃ : ℕ → ℝ) : ℝ :=
-  ∑ qm ∈ smoothPairs Q V, outerWeight ψ Q V qm *
+  ∑ qm ∈ smoothPairs N Q V, outerWeight ψ Q V qm *
     (congPart N U S R α γ₂ γ₃ qm.1 qm.2 * mainPart U S R α γ₂ γ₃ qm.1 qm.2)
 
-noncomputable def Smain (ψ : ℝ → ℝ) (U V Q S R : ℝ) (α γ₂ γ₃ : ℕ → ℝ) : ℝ :=
-  ∑ qm ∈ smoothPairs Q V, outerWeight ψ Q V qm * mainPart U S R α γ₂ γ₃ qm.1 qm.2 ^ 2
+noncomputable def Smain (ψ : ℝ → ℝ) (N : ℕ) (U V Q S R : ℝ) (α γ₂ γ₃ : ℕ → ℝ) : ℝ :=
+  ∑ qm ∈ smoothPairs N Q V, outerWeight ψ Q V qm * mainPart U S R α γ₂ γ₃ qm.1 qm.2 ^ 2
 
 /-- **Step (2), proved: `Σ = S_cong - 2 S_cross + S_main`.** -/
 theorem dispSum_eq (ψ : ℝ → ℝ) (N : ℕ) (U V Q S R : ℝ) (α γ₂ γ₃ : ℕ → ℝ) :
     dispSum ψ N U V Q S R α γ₂ γ₃ =
-      Scong ψ N U V Q S R α γ₂ γ₃ - 2 * Scross ψ N U V Q S R α γ₂ γ₃ + Smain ψ U V Q S R α γ₂ γ₃ := by
+      Scong ψ N U V Q S R α γ₂ γ₃ - 2 * Scross ψ N U V Q S R α γ₂ γ₃ + Smain ψ N U V Q S R α γ₂ γ₃ := by
   unfold dispSum Scong Scross Smain
   rw [Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun qm _ => ?_
@@ -70,7 +70,7 @@ theorem congPart_sq (N : ℕ) (U S R : ℝ) (α γ₂ γ₃ : ℕ → ℝ) (q m 
     congPart N U S R α γ₂ γ₃ q m ^ 2 =
       ∑ k₁ ∈ innerPairs S R, ∑ k₂ ∈ innerPairs S R, ∑ n₁ ∈ dyadic U, ∑ n₂ ∈ dyadic U,
         (γ₂ k₁.1 * γ₃ k₁.2 * α n₁) * (γ₂ k₂.1 * γ₃ k₂.2 * α n₂) *
-          (congInd N (n₁ * m) (q * k₁.1 * k₁.2) * congInd N (n₂ * m) (q * k₂.1 * k₂.2)) := by
+          (congIndNe N (n₁ * m) (q * k₁.1 * k₁.2) * congIndNe N (n₂ * m) (q * k₂.1 * k₂.2)) := by
   unfold congPart
   rw [sq, Finset.sum_mul_sum]
   refine Finset.sum_congr rfl fun k₁ _ => Finset.sum_congr rfl fun k₂ _ => ?_
@@ -92,7 +92,7 @@ theorem le_of_mainTerms {Sig Sc Sx Sm Z M : ℝ} (h : Sig = Sc - 2 * Sx + Sm) :
 theorem dispSum_le_of_mainTerms (ψ : ℝ → ℝ) (N : ℕ) (U V Q S R : ℝ) (α γ₂ γ₃ : ℕ → ℝ)
     (Z M : ℝ) :
     dispSum ψ N U V Q S R α γ₂ γ₃ ≤ |Scong ψ N U V Q S R α γ₂ γ₃ - Z| + |Z - M| +
-      2 * |Scross ψ N U V Q S R α γ₂ γ₃ - M| + |Smain ψ U V Q S R α γ₂ γ₃ - M| :=
+      2 * |Scross ψ N U V Q S R α γ₂ γ₃ - M| + |Smain ψ N U V Q S R α γ₂ γ₃ - M| :=
   le_of_mainTerms (dispSum_eq ψ N U V Q S R α γ₂ γ₃)
 
 end GoldbachBelowTwo.Distribution.R2

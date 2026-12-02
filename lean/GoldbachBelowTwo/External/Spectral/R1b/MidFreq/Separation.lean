@@ -847,7 +847,7 @@ theorem anchored_ftc_1d_bound {ι : Type*} [DecidableEq ι] (S : Finset ι)
 `y = 4π√(m A |u|) / (c √z)`. -/
 noncomputable def separatedCellSum (a : ℤ) (ε : ℤ) (C D : ℝ) (Sβ : Finset (ℤ × ℕ))
     (β : ℤ × ℕ → ℂ) (Ms : Finset ℕ) (φ : ℝ → ℂ) : ℂ :=
-  ∑ uz ∈ Sβ, β uz * ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊,
+  ∑ uz ∈ Sβ, β uz * ∑ c ∈ Icc 1 ⌊8 * C⌋₊,
     if c.Coprime uz.2 then
       ∑ m ∈ Ms,
         ((D / c : ℝ) : ℂ) *
@@ -1066,7 +1066,7 @@ theorem norm_dyadicCell_le_of_separated {ψ : ℝ → ℝ} (hB : Bump ψ)
         sepBasis ψ ρ i j u₁ u₂ u₃ (tVal m uz.1 uz.2 c)
     else 0
   have hrewrite : poissonSum ψ a C D Sβ β (signedBlock ε Ms) =
-      ∑ m ∈ Ms, ∑ uz ∈ Sβ, ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊,
+      ∑ m ∈ Ms, ∑ uz ∈ Sβ, ∑ c ∈ Icc 1 ⌊8 * C⌋₊,
         term 0 0 uz m c (a1 m) (a2 uz) (a3 uz) := by
     unfold poissonSum
     rw [Finset.sum_comm]
@@ -1076,21 +1076,52 @@ theorem norm_dyadicCell_le_of_separated {ψ : ℝ → ℝ} (hB : Bump ψ)
       rcases hε with rfl | rfl
       · simp only [one_mul] at heq; exact_mod_cast heq
       · simp only [neg_mul, one_mul, neg_inj] at heq; exact_mod_cast heq
+    have hsub_c : Icc 1 ⌊5 * C / 2⌋₊ ⊆ Icc 1 ⌊8 * C⌋₊ :=
+      Finset.Icc_subset_Icc_right (Nat.floor_mono (by linarith))
     have hinner : ∀ uz ∈ Sβ,
         β uz * ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊,
           (if c.Coprime uz.2 then
             ((ψ (c / C) : ℝ) : ℂ) * ∑ h ∈ signedBlock ε Ms,
               ((D / c : ℝ) : ℂ) * psiHat ψ (h * D / c) * poissonKl (a * uz.1) uz.2 c h
           else 0) =
-        ∑ m ∈ Ms, ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊, term 0 0 uz m c (a1 m) (a2 uz) (a3 uz) := by
+        ∑ m ∈ Ms, ∑ c ∈ Icc 1 ⌊8 * C⌋₊, term 0 0 uz m c (a1 m) (a2 uz) (a3 uz) := by
       intro uz huz
-      rw [Finset.mul_sum]
-      have hstep : ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊, β uz *
+      have hext :
+          (∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊,
+            if c.Coprime uz.2 then
+              ((ψ (c / C) : ℝ) : ℂ) * ∑ h ∈ signedBlock ε Ms,
+                ((D / c : ℝ) : ℂ) * psiHat ψ (h * D / c) * poissonKl (a * uz.1) uz.2 c h
+            else 0) =
+          ∑ c ∈ Icc 1 ⌊8 * C⌋₊,
+            if c.Coprime uz.2 then
+              ((ψ (c / C) : ℝ) : ℂ) * ∑ h ∈ signedBlock ε Ms,
+                ((D / c : ℝ) : ℂ) * psiHat ψ (h * D / c) * poissonKl (a * uz.1) uz.2 c h
+            else 0 := by
+        refine Finset.sum_subset hsub_c fun c hc hnot => ?_
+        have hc1 : 1 ≤ c := (mem_Icc.1 hc).1
+        have hgt_fl : ⌊5 * C / 2⌋₊ < c := by
+          by_contra hle
+          exact hnot (mem_Icc.2 ⟨hc1, Nat.le_of_not_lt hle⟩)
+        have hgt : 5 * C / 2 < (c : ℝ) := by
+          have h1 : 5 * C / 2 < (⌊5 * C / 2⌋₊ : ℝ) + 1 := Nat.lt_floor_add_one _
+          have h2 : (⌊5 * C / 2⌋₊ : ℝ) + 1 ≤ (c : ℝ) := by exact_mod_cast hgt_fl
+          linarith
+        have hψ0 : ψ ((c : ℝ) / C) = 0 := by
+          by_contra hne
+          have hsp := (hB.supp ((c : ℝ) / C) hne).2
+          have hCpos : 0 < C := by linarith
+          have hle : (c : ℝ) ≤ 5 * C / 2 := by
+            have := (div_le_iff₀ hCpos).1 hsp
+            linarith
+          linarith
+        simp [hψ0]
+      rw [hext, Finset.mul_sum]
+      have hstep : ∑ c ∈ Icc 1 ⌊8 * C⌋₊, β uz *
           (if c.Coprime uz.2 then
             ((ψ (c / C) : ℝ) : ℂ) * ∑ h ∈ signedBlock ε Ms,
               ((D / c : ℝ) : ℂ) * psiHat ψ (h * D / c) * poissonKl (a * uz.1) uz.2 c h
           else 0) =
-          ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊, ∑ m ∈ Ms, term 0 0 uz m c (a1 m) (a2 uz) (a3 uz) := by
+          ∑ c ∈ Icc 1 ⌊8 * C⌋₊, ∑ m ∈ Ms, term 0 0 uz m c (a1 m) (a2 uz) (a3 uz) := by
         refine Finset.sum_congr rfl fun c hc => ?_
         have hc_pos : (0 : ℝ) < (c : ℝ) := by
           exact_mod_cast (mem_Icc.1 hc).1
@@ -1169,10 +1200,10 @@ theorem norm_dyadicCell_le_of_separated {ψ : ℝ → ℝ} (hB : Bump ψ)
   have hlevel0 : ∀ (i j : ℕ), i + j ≤ 3 →
       ∀ (Sβ' : Finset (ℤ × ℕ)) (Ms' : Finset ℕ), Sβ' ⊆ Sβ → Ms' ⊆ Ms →
       ∀ u₁ u₂ u₃ : ℝ, (0 ≤ u₁ ∧ u₁ ≤ L) → (0 ≤ u₂ ∧ u₂ ≤ L) → (0 ≤ u₃ ∧ u₃ ≤ L) →
-        ‖∑ m ∈ Ms', ∑ uz ∈ Sβ', ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊, term i j uz m c u₁ u₂ u₃‖ ≤
+        ‖∑ m ∈ Ms', ∑ uz ∈ Sβ', ∑ c ∈ Icc 1 ⌊8 * C⌋₊, term i j uz m c u₁ u₂ u₃‖ ≤
           K * 10 ^ 58 := by
     intro i j hij Sβ' Ms' hS' hM' u₁ u₂ u₃ hu₁ hu₂ hu₃
-    have heq : (∑ m ∈ Ms', ∑ uz ∈ Sβ', ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊, term i j uz m c u₁ u₂ u₃) =
+    have heq : (∑ m ∈ Ms', ∑ uz ∈ Sβ', ∑ c ∈ Icc 1 ⌊8 * C⌋₊, term i j uz m c u₁ u₂ u₃) =
         separatedCellSum a ε C D Sβ' β Ms' (sepPhi ψ ρ Y₀ i j u₁ u₂ u₃) := by
       unfold separatedCellSum
       rw [Finset.sum_comm]
@@ -1203,19 +1234,19 @@ theorem norm_dyadicCell_le_of_separated {ψ : ℝ → ℝ} (hB : Bump ψ)
   have hlevel1 : ∀ (i j : ℕ), i + j ≤ 2 →
       ∀ (Sβ' : Finset (ℤ × ℕ)) (Ms' : Finset ℕ), Sβ' ⊆ Sβ → Ms' ⊆ Ms →
       ∀ u₁ u₂ : ℝ, (0 ≤ u₁ ∧ u₁ ≤ L) → (0 ≤ u₂ ∧ u₂ ≤ L) →
-        ‖∑ m ∈ Ms', ∑ uz ∈ Sβ', ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊, term i j uz m c u₁ u₂ (a3 uz)‖ ≤
+        ‖∑ m ∈ Ms', ∑ uz ∈ Sβ', ∑ c ∈ Icc 1 ⌊8 * C⌋₊, term i j uz m c u₁ u₂ (a3 uz)‖ ≤
           (1 + L) * (K * 10 ^ 58) := by
     intro i j hij Sβ' Ms' hS' hM' u₁ u₂ hu₁ hu₂
     rw [Finset.sum_comm]
     let f : (ℤ × ℕ) → ℝ → ℂ := fun uz u₃ =>
-      ∑ m ∈ Ms', ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊, term i j uz m c u₁ u₂ u₃
+      ∑ m ∈ Ms', ∑ c ∈ Icc 1 ⌊8 * C⌋₊, term i j uz m c u₁ u₂ u₃
     let f' : (ℤ × ℕ) → ℝ → ℂ := fun uz u₃ =>
-      -(1 / 2 : ℂ) * (∑ m ∈ Ms', ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊, term (i + 1) j uz m c u₁ u₂ u₃) +
-       (1 / 2 : ℂ) * (∑ m ∈ Ms', ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊, term i (j + 1) uz m c u₁ u₂ u₃)
+      -(1 / 2 : ℂ) * (∑ m ∈ Ms', ∑ c ∈ Icc 1 ⌊8 * C⌋₊, term (i + 1) j uz m c u₁ u₂ u₃) +
+       (1 / 2 : ℂ) * (∑ m ∈ Ms', ∑ c ∈ Icc 1 ⌊8 * C⌋₊, term i (j + 1) uz m c u₁ u₂ u₃)
     refine anchored_ftc_1d_bound Sβ' a3 f f' (B := K * 10 ^ 58) hL
       (fun uz huz => ha3_bd uz (hS' huz)) ?_ ?_ ?_ ?_
     · intro uz _ u₃
-      have hterm_d : ∀ m ∈ Ms', ∀ c ∈ Icc 1 ⌊5 * C / 2⌋₊,
+      have hterm_d : ∀ m ∈ Ms', ∀ c ∈ Icc 1 ⌊8 * C⌋₊,
           HasDerivAt (fun v => term i j uz m c u₁ u₂ v)
             (-(1 / 2 : ℂ) * term (i + 1) j uz m c u₁ u₂ u₃ +
               (1 / 2 : ℂ) * term i (j + 1) uz m c u₁ u₂ u₃) u₃ := by
@@ -1228,7 +1259,7 @@ theorem norm_dyadicCell_le_of_separated {ψ : ℝ → ℝ} (hB : Bump ψ)
         · dsimp only [term]; simp only [eq_false hcop, ↓reduceIte, mul_zero, add_zero]
           exact hasDerivAt_const _ _
       have hsum_d := HasDerivAt.fun_sum (u := Ms') fun m hm =>
-        HasDerivAt.fun_sum (u := Icc 1 ⌊5 * C / 2⌋₊) fun c hc => hterm_d m hm c hc
+        HasDerivAt.fun_sum (u := Icc 1 ⌊8 * C⌋₊) fun c hc => hterm_d m hm c hc
       convert hsum_d using 1
       simp only [f', Finset.sum_add_distrib, Finset.mul_sum]
     · intro uz _
@@ -1248,9 +1279,9 @@ theorem norm_dyadicCell_le_of_separated {ψ : ℝ → ℝ} (hB : Bump ψ)
       set Sβ'' := Sβ'.filter (fun uz => u₃ ≤ a3 uz)
       have hS'' : Sβ'' ⊆ Sβ := (Finset.filter_subset _ _).trans hS'
       have hrew : ∑ uz ∈ Sβ'', f' uz u₃ =
-          -(1 / 2 : ℂ) * (∑ m ∈ Ms', ∑ uz ∈ Sβ'', ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊,
+          -(1 / 2 : ℂ) * (∑ m ∈ Ms', ∑ uz ∈ Sβ'', ∑ c ∈ Icc 1 ⌊8 * C⌋₊,
             term (i + 1) j uz m c u₁ u₂ u₃) +
-          (1 / 2 : ℂ) * (∑ m ∈ Ms', ∑ uz ∈ Sβ'', ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊,
+          (1 / 2 : ℂ) * (∑ m ∈ Ms', ∑ uz ∈ Sβ'', ∑ c ∈ Icc 1 ⌊8 * C⌋₊,
             term i (j + 1) uz m c u₁ u₂ u₃) := by
         simp only [f', Finset.sum_add_distrib, ← Finset.mul_sum]
         rw [Finset.sum_comm (s := Sβ''), Finset.sum_comm (s := Sβ'')]
@@ -1270,18 +1301,18 @@ theorem norm_dyadicCell_le_of_separated {ψ : ℝ → ℝ} (hB : Bump ψ)
   have hlevel2 : ∀ (i j : ℕ), i + j ≤ 1 →
       ∀ (Sβ' : Finset (ℤ × ℕ)) (Ms' : Finset ℕ), Sβ' ⊆ Sβ → Ms' ⊆ Ms →
       ∀ u₁ : ℝ, (0 ≤ u₁ ∧ u₁ ≤ L) →
-        ‖∑ m ∈ Ms', ∑ uz ∈ Sβ', ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊, term i j uz m c u₁ (a2 uz) (a3 uz)‖ ≤
+        ‖∑ m ∈ Ms', ∑ uz ∈ Sβ', ∑ c ∈ Icc 1 ⌊8 * C⌋₊, term i j uz m c u₁ (a2 uz) (a3 uz)‖ ≤
           (1 + L) ^ 2 * (K * 10 ^ 58) := by
     intro i j hij Sβ' Ms' hS' hM' u₁ hu₁
     rw [Finset.sum_comm]
     let f : (ℤ × ℕ) → ℝ → ℂ := fun uz u₂ =>
-      ∑ m ∈ Ms', ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊, term i j uz m c u₁ u₂ (a3 uz)
+      ∑ m ∈ Ms', ∑ c ∈ Icc 1 ⌊8 * C⌋₊, term i j uz m c u₁ u₂ (a3 uz)
     let f' : (ℤ × ℕ) → ℝ → ℂ := fun uz u₂ =>
-      (1 / 2 : ℂ) * (∑ m ∈ Ms', ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊, term (i + 1) j uz m c u₁ u₂ (a3 uz)) -
-      (1 / 2 : ℂ) * (∑ m ∈ Ms', ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊, term i (j + 1) uz m c u₁ u₂ (a3 uz))
+      (1 / 2 : ℂ) * (∑ m ∈ Ms', ∑ c ∈ Icc 1 ⌊8 * C⌋₊, term (i + 1) j uz m c u₁ u₂ (a3 uz)) -
+      (1 / 2 : ℂ) * (∑ m ∈ Ms', ∑ c ∈ Icc 1 ⌊8 * C⌋₊, term i (j + 1) uz m c u₁ u₂ (a3 uz))
     have hbd := anchored_ftc_1d_bound Sβ' a2 f f' (B := (1 + L) * (K * 10 ^ 58)) hL
       (fun uz huz => ha2_bd uz (hS' huz)) (fun uz _ u₂ => by
-        have hterm_d : ∀ m ∈ Ms', ∀ c ∈ Icc 1 ⌊5 * C / 2⌋₊,
+        have hterm_d : ∀ m ∈ Ms', ∀ c ∈ Icc 1 ⌊8 * C⌋₊,
             HasDerivAt (fun v => term i j uz m c u₁ v (a3 uz))
               ((1 / 2 : ℂ) * term (i + 1) j uz m c u₁ u₂ (a3 uz) -
                 (1 / 2 : ℂ) * term i (j + 1) uz m c u₁ u₂ (a3 uz)) u₂ := by
@@ -1294,7 +1325,7 @@ theorem norm_dyadicCell_le_of_separated {ψ : ℝ → ℝ} (hB : Bump ψ)
           · dsimp only [term]; simp only [eq_false hcop, ↓reduceIte, mul_zero, sub_self]
             exact hasDerivAt_const _ _
         have hsum_d := HasDerivAt.fun_sum (u := Ms') fun m hm =>
-          HasDerivAt.fun_sum (u := Icc 1 ⌊5 * C / 2⌋₊) fun c hc => hterm_d m hm c hc
+          HasDerivAt.fun_sum (u := Icc 1 ⌊8 * C⌋₊) fun c hc => hterm_d m hm c hc
         convert hsum_d using 1
         simp only [f', Finset.sum_sub_distrib, Finset.mul_sum])
       (fun uz _ => by
@@ -1315,9 +1346,9 @@ theorem norm_dyadicCell_le_of_separated {ψ : ℝ → ℝ} (hB : Bump ψ)
         set Sβ'' := Sβ'.filter (fun uz => u₂ ≤ a2 uz)
         have hS'' : Sβ'' ⊆ Sβ := (Finset.filter_subset _ _).trans hS'
         have hrew : ∑ uz ∈ Sβ'', f' uz u₂ =
-            (1 / 2 : ℂ) * (∑ m ∈ Ms', ∑ uz ∈ Sβ'', ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊,
+            (1 / 2 : ℂ) * (∑ m ∈ Ms', ∑ uz ∈ Sβ'', ∑ c ∈ Icc 1 ⌊8 * C⌋₊,
               term (i + 1) j uz m c u₁ u₂ (a3 uz)) -
-            (1 / 2 : ℂ) * (∑ m ∈ Ms', ∑ uz ∈ Sβ'', ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊,
+            (1 / 2 : ℂ) * (∑ m ∈ Ms', ∑ uz ∈ Sβ'', ∑ c ∈ Icc 1 ⌊8 * C⌋₊,
               term i (j + 1) uz m c u₁ u₂ (a3 uz)) := by
           simp only [f', Finset.sum_sub_distrib, ← Finset.mul_sum]
           rw [Finset.sum_comm (s := Sβ''), Finset.sum_comm (s := Sβ'')]
@@ -1337,13 +1368,13 @@ theorem norm_dyadicCell_le_of_separated {ψ : ℝ → ℝ} (hB : Bump ψ)
   -- Level 3: free `a₁, a₂, a₃`, `i = j = 0`
   rw [hrewrite]
   let f : ℕ → ℝ → ℂ := fun m u₁ =>
-    ∑ uz ∈ Sβ, ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊, term 0 0 uz m c u₁ (a2 uz) (a3 uz)
+    ∑ uz ∈ Sβ, ∑ c ∈ Icc 1 ⌊8 * C⌋₊, term 0 0 uz m c u₁ (a2 uz) (a3 uz)
   let f' : ℕ → ℝ → ℂ := fun m u₁ =>
-    (1 / 2 : ℂ) * (∑ uz ∈ Sβ, ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊, term 1 0 uz m c u₁ (a2 uz) (a3 uz)) +
-    (1 / 2 : ℂ) * (∑ uz ∈ Sβ, ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊, term 0 1 uz m c u₁ (a2 uz) (a3 uz))
+    (1 / 2 : ℂ) * (∑ uz ∈ Sβ, ∑ c ∈ Icc 1 ⌊8 * C⌋₊, term 1 0 uz m c u₁ (a2 uz) (a3 uz)) +
+    (1 / 2 : ℂ) * (∑ uz ∈ Sβ, ∑ c ∈ Icc 1 ⌊8 * C⌋₊, term 0 1 uz m c u₁ (a2 uz) (a3 uz))
   have hlevel3 := anchored_ftc_1d_bound Ms a1 f f' (B := (1 + L) ^ 2 * (K * 10 ^ 58)) hL ha1_bd
     (fun m _ u₁ => by
-      have hterm_d : ∀ uz ∈ Sβ, ∀ c ∈ Icc 1 ⌊5 * C / 2⌋₊,
+      have hterm_d : ∀ uz ∈ Sβ, ∀ c ∈ Icc 1 ⌊8 * C⌋₊,
           HasDerivAt (fun v => term 0 0 uz m c v (a2 uz) (a3 uz))
             ((1 / 2 : ℂ) * term 1 0 uz m c u₁ (a2 uz) (a3 uz) +
               (1 / 2 : ℂ) * term 0 1 uz m c u₁ (a2 uz) (a3 uz)) u₁ := by
@@ -1356,7 +1387,7 @@ theorem norm_dyadicCell_le_of_separated {ψ : ℝ → ℝ} (hB : Bump ψ)
         · dsimp only [term]; simp only [eq_false hcop, ↓reduceIte, mul_zero, add_zero]
           exact hasDerivAt_const _ _
       have hsum_d := HasDerivAt.fun_sum (u := Sβ) fun uz huz =>
-        HasDerivAt.fun_sum (u := Icc 1 ⌊5 * C / 2⌋₊) fun c hc => hterm_d uz huz c hc
+        HasDerivAt.fun_sum (u := Icc 1 ⌊8 * C⌋₊) fun c hc => hterm_d uz huz c hc
       convert hsum_d using 1
       simp only [f', Finset.sum_add_distrib, Finset.mul_sum])
     (fun m _ => by
@@ -1375,9 +1406,9 @@ theorem norm_dyadicCell_le_of_separated {ψ : ℝ → ℝ} (hB : Bump ψ)
       set Ms' := Ms.filter (fun m => u₁ ≤ a1 m)
       have hM' : Ms' ⊆ Ms := Finset.filter_subset _ _
       have hrew : ∑ m ∈ Ms', f' m u₁ =
-          (1 / 2 : ℂ) * (∑ m ∈ Ms', ∑ uz ∈ Sβ, ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊,
+          (1 / 2 : ℂ) * (∑ m ∈ Ms', ∑ uz ∈ Sβ, ∑ c ∈ Icc 1 ⌊8 * C⌋₊,
             term 1 0 uz m c u₁ (a2 uz) (a3 uz)) +
-          (1 / 2 : ℂ) * (∑ m ∈ Ms', ∑ uz ∈ Sβ, ∑ c ∈ Icc 1 ⌊5 * C / 2⌋₊,
+          (1 / 2 : ℂ) * (∑ m ∈ Ms', ∑ uz ∈ Sβ, ∑ c ∈ Icc 1 ⌊8 * C⌋₊,
             term 0 1 uz m c u₁ (a2 uz) (a3 uz)) := by
         simp only [f', Finset.sum_add_distrib, ← Finset.mul_sum]
       rw [hrew]

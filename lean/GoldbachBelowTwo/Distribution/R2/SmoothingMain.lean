@@ -536,9 +536,9 @@ private lemma mainPart_sq (U S R : ℝ) (α γ₂ γ₃ : ℕ → ℝ) (q m : �
               (if m.Coprime (q * k₂.1 * k₂.2) then 1 else 0))) := by ring
     _ = _ := by rw [h3]
 
-private lemma Smain_eq (ψ : ℝ → ℝ) (U V Q S R : ℝ) (α γ₂ γ₃ : ℕ → ℝ) :
-    Smain ψ U V Q S R α γ₂ γ₃ =
-      ∑ q ∈ Icc 1 ⌊5 * Q / 2⌋₊, ψ (q / Q) *
+private lemma Smain_eq (ψ : ℝ → ℝ) (N : ℕ) (U V Q S R : ℝ) (α γ₂ γ₃ : ℕ → ℝ) :
+    Smain ψ N U V Q S R α γ₂ γ₃ =
+      ∑ q ∈ smoothQ N Q, ψ (q / Q) *
         ∑ k₁ ∈ innerPairs S R, ∑ k₂ ∈ innerPairs S R, ∑ n₁ ∈ dyadic U, ∑ n₂ ∈ dyadic U,
           (γ₂ k₁.1 * γ₃ k₁.2 * α n₁) * (γ₂ k₂.1 * γ₃ k₂.2 * α n₂) *
             (mainInd n₁ (q * k₁.1 * k₁.2) * mainInd n₂ (q * k₂.1 * k₂.2) *
@@ -561,9 +561,9 @@ private lemma Smain_eq (ψ : ℝ → ℝ) (U V Q S R : ℝ) (α γ₂ γ₃ : �
   refine Finset.sum_congr rfl fun n₂ _ => ?_
   refine Finset.sum_congr rfl fun m _ => by ring
 
-private lemma Smain_sub_Mgram_eq (ψ : ℝ → ℝ) (U V Q S R : ℝ) (α γ₂ γ₃ : ℕ → ℝ) :
-    Smain ψ U V Q S R α γ₂ γ₃ - Mgram ψ U V Q S R α γ₂ γ₃ =
-      ∑ q ∈ Icc 1 ⌊5 * Q / 2⌋₊, ψ (q / Q) *
+private lemma Smain_sub_Mgram_eq (ψ : ℝ → ℝ) (N : ℕ) (U V Q S R : ℝ) (α γ₂ γ₃ : ℕ → ℝ) :
+    Smain ψ N U V Q S R α γ₂ γ₃ - Mgram ψ N U V Q S R α γ₂ γ₃ =
+      ∑ q ∈ smoothQ N Q, ψ (q / Q) *
         ∑ k₁ ∈ innerPairs S R, ∑ k₂ ∈ innerPairs S R, ∑ n₁ ∈ dyadic U, ∑ n₂ ∈ dyadic U,
           (γ₂ k₁.1 * γ₃ k₁.2 * α n₁) * (γ₂ k₂.1 * γ₃ k₂.2 * α n₂) *
             (mainInd n₁ (q * k₁.1 * k₁.2) * mainInd n₂ (q * k₂.1 * k₂.2) *
@@ -640,12 +640,12 @@ private lemma ranges_bounds {σ κ c₀ N x U V Q S R : ℝ}
     nlinarith
   exact ⟨hU_lt, hQ_lt, hS_lt, hR_lt, hV_lt⟩
 
-private lemma abs_Smain_sub_Mgram_le {ψ : ℝ → ℝ} (hψ : Bump ψ) {U V Q S R M : ℝ}
+private lemma abs_Smain_sub_Mgram_le {ψ : ℝ → ℝ} (hψ : Bump ψ) {N : ℕ} {U V Q S R M : ℝ}
     {α γ₂ γ₃ : ℕ → ℝ} (hU : 1 / 2 < U) (hV : 1 / 2 < V) (hQ : 1 / 2 < Q)
     (hS : 1 / 2 < S) (hR : 1 / 2 < R) (hM : 0 < M)
     (hα : ∀ n, |α n| ≤ 1) (hγ₂ : ∀ n, |γ₂ n| ≤ 1) (hγ₃ : ∀ n, |γ₃ n| ≤ 1)
     (htau : ∀ q ∈ Icc 1 ⌊5 * Q / 2⌋₊, ∀ k ∈ innerPairs S R, tau (q * k.1 * k.2) ≤ M) :
-    |Smain ψ U V Q S R α γ₂ γ₃ - Mgram ψ U V Q S R α γ₂ γ₃| ≤
+    |Smain ψ N U V Q S R α γ₂ γ₃ - Mgram ψ N U V Q S R α γ₂ γ₃| ≤
       116640 * M ^ 4 * U ^ 2 / Q := by
   rw [Smain_sub_Mgram_eq]
   have hQ0 : 0 < Q := by linarith
@@ -836,9 +836,11 @@ private lemma abs_Smain_sub_Mgram_le {ψ : ℝ → ℝ} (hψ : Bump ψ) {U V Q S
     have : ⌊5 * Q / 2⌋₊ + 1 - 1 = ⌊5 * Q / 2⌋₊ := by omega
     rw [this]
     exact Nat.floor_le (by linarith)
-  calc |∑ q ∈ Icc 1 ⌊5 * Q / 2⌋₊, _|
-      ≤ ∑ q ∈ Icc 1 ⌊5 * Q / 2⌋₊, |_| := Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ _q ∈ Icc 1 ⌊5 * Q / 2⌋₊, (46656 * M ^ 4 * U ^ 2 / Q ^ 2) :=
+  refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
+  refine le_trans (Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+    (fun _ _ _ => abs_nonneg _)) ?_
+  calc ∑ q ∈ Icc 1 ⌊5 * Q / 2⌋₊, _
+      ≤ ∑ _q ∈ Icc 1 ⌊5 * Q / 2⌋₊, (46656 * M ^ 4 * U ^ 2 / Q ^ 2) :=
         Finset.sum_le_sum hq_bound
     _ = ((Icc 1 ⌊5 * Q / 2⌋₊).card : ℝ) * (46656 * M ^ 4 * U ^ 2 / Q ^ 2) := by
         rw [Finset.sum_const, nsmul_eq_mul]
@@ -938,7 +940,7 @@ theorem smoothingMain_of_bump {ψ : ℝ → ℝ} (hψ : Bump ψ) : SmoothingMain
         _ = 1440 * x ^ 2 := by rw [hx12]; ring
         _ ≤ 1600 * x ^ 2 := by nlinarith [sq_nonneg x]
     exact htau_le _ hd_pos hd_up
-  have hSmain_err : |Smain ψ U V Q S R α γ₂ γ₃ - Mgram ψ U V Q S R α γ₂ γ₃| ≤
+  have hSmain_err : |Smain ψ N U V Q S R α γ₂ γ₃ - Mgram ψ N U V Q S R α γ₂ γ₃| ≤
       116640 * M ^ 4 * U ^ 2 / Q :=
     abs_Smain_sub_Mgram_le hψ hU hV hQ hS hR' hM
       hSeq.α_bound hSeq.γ₂_bound hSeq.γ₃_bound htau_qsr
@@ -1012,7 +1014,7 @@ theorem smoothingMain_of_bump {ψ : ℝ → ℝ} (hψ : Bump ψ) : SmoothingMain
           ring
   rw [hRHS_eq]
   have hQne0 : Q ≠ 0 := by linarith
-  calc outerMoment Q V B * |Smain ψ U V Q S R α γ₂ γ₃ - Mgram ψ U V Q S R α γ₂ γ₃|
+  calc outerMoment Q V B * |Smain ψ N U V Q S R α γ₂ γ₃ - Mgram ψ N U V Q S R α γ₂ γ₃|
       ≤ (9 * Q * V * M ^ (2 * B)) * (116640 * M ^ 4 * U ^ 2 / Q) :=
         mul_le_mul houter hSmain_err (abs_nonneg _) (by positivity)
     _ = 1049760 * (U * V) * U * (M ^ (2 * B) * M ^ 4) := by field_simp; ring
