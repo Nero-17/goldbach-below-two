@@ -40,10 +40,10 @@ noncomputable def recipSum (N M : ℕ) (u v : ℝ) : ℝ :=
   ∑ p ∈ (Finset.range (⌊(N : ℝ) ^ v⌋₊ + 1)).filter
       (fun p : ℕ => p.Prime ∧ (N : ℝ) ^ u < p ∧ ¬ p ∣ M), 1 / ((p : ℝ) - 2)
 
-/-- **T6 (statement).** If `log M ≤ 2L`, `N^α ≥ 10^{12}` and `α ≤ u < v ≤ 1`:
+/-- **T6 (statement).** If `0 < M`, `log M ≤ 2L`, `N^α ≥ 10^{12}` and `α ≤ u < v ≤ 1`:
 `|∑_{N^u<p≤N^v, p∤M} 1/(p−2) − log(v/u)| ≤ .2/(αL)²(log(1/α) + 2/(αL)) + 4/(N^α−1) + 4/(αN^α)`. -/
 def RecipPrimeSumStatement : Prop :=
-  ∀ (N M : ℕ) (α u v : ℝ), 0 < α → Real.log M ≤ 2 * Real.log N →
+  ∀ (N M : ℕ) (α u v : ℝ), 0 < M → 0 < α → Real.log M ≤ 2 * Real.log N →
     (10 : ℝ) ^ 12 ≤ (N : ℝ) ^ α → α ≤ u → u < v → v ≤ 1 →
     |recipSum N M u v - Real.log (v / u)| ≤
       (2 / 10) / (α * Real.log N) ^ 2 * (Real.log (1 / α) + 2 / (α * Real.log N)) +
@@ -56,10 +56,10 @@ def RecipPrimeSumPremise : Prop := DusartThetaPremise → RecipPrimeSumStatement
 /-- **T5 (statement), per-interval error of the prime reciprocal measure in Buchstab's
 recursion.** For an absolute cutoff `y ≥ N^α` and a quotient bound `X` with
 `1 ≤ log X/log y ≤ 2/α`, the prime reciprocal measure of every subinterval
-`(N^a, N^b] ⊂ [y, X]` (`p ∤ M`, `log M ≤ 2L`) is within `10/(αL)² + 2N^{-α}` of
+`(N^a, N^b] ⊂ [y, X]` (`p ∤ M`, `0 < M`, `log M ≤ 2L`) is within `10/(αL)² + 2N^{-α}` of
 `log(b/a)`. (Deep column `α = 10^{-320}`, `N ≥ E_7(14000)`.) -/
 def OmegaIntervalErrorStatement (α : ℝ) (N₀ : ℕ) : Prop :=
-  ∀ (N M : ℕ) (a b : ℝ), N₀ ≤ N → Real.log M ≤ 2 * Real.log N → α ≤ a → a < b → b ≤ 1 →
+  ∀ (N M : ℕ) (a b : ℝ), 0 < M → N₀ ≤ N → Real.log M ≤ 2 * Real.log N → α ≤ a → a < b → b ≤ 1 →
     |recipSum N M a b - Real.log (b / a)| ≤
       10 / (α * Real.log N) ^ 2 + 2 * (N : ℝ) ^ (-α)
 
