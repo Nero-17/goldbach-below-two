@@ -1,6 +1,7 @@
 import GoldbachBelowTwo.Core.Split
 import GoldbachBelowTwo.External.Premises
 import GoldbachBelowTwo.Arithmetic.Comparison170
+import GoldbachBelowTwo.Certificates.SignedWeight.Bound
 
 /-!
 # Theorem 3.12: an explicit threshold for `1 + 1.70`
@@ -47,7 +48,7 @@ theorem signed_pointwise (P : SignedSievePremises) (N : ℕ) (hN : Even N)
   have hH : 0 < H N := H_pos (le_trans E7_ge_two hN0)
   have hrows := P.rows_lower N hN hN0
   have hpos := P.positive_upper N hN hN0
-  have h18 := eighteen_D12_ge N (P.w N) (P.w_le_18 N)
+  have h18 := eighteen_D12_ge N (SignedWeight.signedWeight N) (SignedWeight.signedWeight_le_18 N)
   have hsplit : (D12 N : ℝ) = D b170 N + B b170 N := by
     exact_mod_cast D12_eq_D_add_B b170 N
   have hbad := P.excluded_upper N hN hN0

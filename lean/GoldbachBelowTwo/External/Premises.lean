@@ -1,6 +1,7 @@
 import GoldbachBelowTwo.Core.SingularSeries
 import GoldbachBelowTwo.Certificates.Data
 import GoldbachBelowTwo.Arithmetic.ErrorBudget
+import GoldbachBelowTwo.Certificates.SignedWeight.Defs
 
 /-!
 # External premises (explicit hypotheses, never `axiom`)
@@ -12,7 +13,6 @@ dependency is visible in the statement.
 
 | field | paper | source |
 |---|---|---|
-| `SignedSievePremises.w_le_18` | §2.6 "weight at most 18" (350 label patterns) | `advance-official-manifest` |
 | `SignedSievePremises.rows_lower` | §2.6 Table 1, §3 (distribution §3.1, transfer §3.2) | sieve-170, `R` |
 | `SignedSievePremises.positive_upper` | §3.5 positive part + subinterval deductions | `positive_cost`, `micro_charge` |
 | `SignedSievePremises.excluded_upper` | §3.5 excluded pairs, coefficient 6.633776680679 | `advance-bad-combined.py` |
@@ -40,13 +40,12 @@ noncomputable def positivePartSum (N : ℕ) (w : ℕ → ℝ) : ℝ :=
 
 /-- Premises for Theorem 3.12 (`1 + 1.699998` for even `N ≥ E_7(14000)`).
 
-`w N m` is the signed weight of §2.6 (start 18, 190 marked rows, twenty band-15
-deductions) attached to the remainder `m = N - p`. -/
+The signed weight is the concrete `SignedWeight.signedWeight` (§2.6: start 18 on rough
+remainders, 190 marked rows, 25 bands); `signedWeight_le_18` is a theorem
+(`Certificates/SignedWeight/Bound.lean`), no longer a premise. The twenty band-15
+subinterval deductions are not part of the weight; they are charged in `positive_upper`
+through `Cert.microCharge` (valid since `max(w,0) ≤ max(w-d,0) + d`). -/
 structure SignedSievePremises where
-  /-- the signed sieve weight -/
-  w : ℕ → ℕ → ℝ
-  /-- §2.6: on a prime or a product of two primes the weight is at most 18. -/
-  w_le_18 : ∀ N m, TwoFactor m → w N m ≤ 18
   /-- error of the row lower bound, per unit `H_N`, after division by 18 -/
   eRow : ℝ
   /-- error of the positive-part bound, per unit `H_N`, after division by 18 -/
@@ -57,11 +56,11 @@ structure SignedSievePremises where
   ePosBad_le : ePos + eBad ≤ ePosBadBudget
   /-- §2.6 Table 1 + §3: the 190 signed rows. -/
   rows_lower : ∀ N : ℕ, Even N → E 7 14000 ≤ N →
-    (Cert.rowsLower - 18 * eRow) * H N ≤ primeSum N (w N)
+    (Cert.rowsLower - 18 * eRow) * H N ≤ primeSum N (SignedWeight.signedWeight N)
   /-- §3.5: positive part on remainders with at least three prime factors,
   including the subinterval deductions. -/
   positive_upper : ∀ N : ℕ, Even N → E 7 14000 ≤ N →
-    positivePartSum N (w N) ≤ (Cert.positiveCost + Cert.microCharge + 18 * ePos) * H N
+    positivePartSum N (SignedWeight.signedWeight N) ≤ (Cert.positiveCost + Cert.microCharge + 18 * ePos) * H N
   /-- §3.5: excluded semiprimes `q^b < r ≤ q`, `b = 349999/500000`. -/
   excluded_upper : ∀ N : ℕ, Even N → E 7 14000 ≤ N →
     (B b170 N : ℝ) ≤ (Cert.badPrice * Real.log (500000 / 349999) + eBad) * H N
