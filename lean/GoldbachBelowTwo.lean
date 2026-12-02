@@ -40,3 +40,6 @@ import GoldbachBelowTwo.AllEvenExcl.Assemble
 import GoldbachBelowTwo.Lower170.Decomp.All
 import GoldbachBelowTwo.Distribution.RoughSWProof.BC.Bound
 import GoldbachBelowTwo.External.Spectral.R1b.All
+import GoldbachBelowTwo.Lower170.Wire.All
+import GoldbachBelowTwo.Distribution.R2.All
+import GoldbachBelowTwo.Distribution.RoughSWProof.Perron.DirichletIdentityRough

@@ -15,3 +15,6 @@ open GoldbachBelowTwo
 #print axioms GoldbachBelowTwo.allEvenCellPremises_of_fine'
 #print axioms GoldbachBelowTwo.Lower170.Bridge.linearSieveLowerM_of_fundamental
 #print axioms GoldbachBelowTwo.Distribution.WP57.T10.twoFormSelbergDeep_of_dusart
+#print axioms GoldbachBelowTwo.Lower170.Wire.rows170Premises_three
+#print axioms GoldbachBelowTwo.Distribution.R2.dispersionMajorant_of_residual
+#print axioms GoldbachBelowTwo.Distribution.RoughSWProof.Perron.roughSWContourPremise_of_perron_shift
