@@ -62,10 +62,12 @@ def WeilKloostermanBound : Prop :=
   ∀ (m n : ℤ) (c : ℕ) [NeZero c], ‖kloosterman m n c‖ ≤
     (c.divisors.card : ℝ) * Real.sqrt (Nat.gcd (Int.gcd m n) c) * Real.sqrt c
 
-/-- The cusp-pair Kloosterman sum `S_{∞,1}(m,n;c√z) = e(n/z) S(mz,n;c)` (Drappeau L4.3,
-`r = z`, `s = 1`); only used for `(c,z) = 1`. -/
+/-- The cusp-pair Kloosterman sum `S_{∞,1}(m,n;c√z) = e(n/z) S(m, n z̄; c)` (Drappeau L4.3,
+`r = 1`, `s = z`, scaling matrix `σ₁ = (√z, 0; √z, 1/√z)`); only used for `(c,z) = 1`. -/
 noncomputable def kloostermanInfOne (z : ℕ) (m n : ℤ) (c : ℕ) [NeZero c] : ℂ :=
-  Complex.exp (2 * Real.pi * I * (n : ℂ) / (z : ℂ)) * kloosterman (m * z) n c
+  Complex.exp (2 * Real.pi * I * (n : ℂ) / (z : ℂ)) *
+    ∑ x : (ZMod c)ˣ, ZMod.stdAddChar
+      ((m : ZMod c) * (x : ZMod c) + (n : ZMod c) * ((z : ZMod c) * (x : ZMod c))⁻¹)
 
 /-- `e(k/c)` for a residue `k` modulo `c` (no `NeZero` instance needed). -/
 noncomputable def ePhase (c : ℕ) (k : ZMod c) : ℂ :=

@@ -50,3 +50,11 @@ open GoldbachBelowTwo
 #print axioms GoldbachBelowTwo.Upper170.excluded_upper_of_ordered_sieve
 #print axioms GoldbachBelowTwo.Upper170.RestUpperKernel.genAll_countP_pos
 #print axioms GoldbachBelowTwo.Upper170.RestUpperKernel.mem_genAll
+#print axioms GoldbachBelowTwo.Spectral.R1b.klInfOne_eq_poissonKl
+#print axioms GoldbachBelowTwo.Spectral.R1b.eisLocalL2_proved
+#print axioms GoldbachBelowTwo.Spectral.R1b.kuznetsovParens_proved
+#print axioms GoldbachBelowTwo.Spectral.R1b.spectralToKernel_of_besselPlus
+#print axioms GoldbachBelowTwo.Distribution.R2.dispersionMajorant_of_kernelReduction
+#print axioms GoldbachBelowTwo.Distribution.R2.distLocal_of_lit
+#print axioms GoldbachBelowTwo.Upper170.RestUpper.patternUnits_le_zero_of_not_mem_posPats
+#print axioms GoldbachBelowTwo.Upper170.RestUpper.restSum_le

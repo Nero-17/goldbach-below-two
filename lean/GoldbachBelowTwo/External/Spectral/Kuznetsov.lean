@@ -123,6 +123,9 @@ structure SpectralData (z : ℕ) where
   nE : ℕ
   /-- Eisenstein coefficients `ρ_{𝔡𝔠}(n,t)` -/
   ρE : Fin nE → Cusp → ℤ → ℝ → ℂ
+  /-- Local `L²` membership of Eisenstein Fourier coefficients on compact intervals `[-T, T]`. -/
+  ρE_localL2 : ∀ (d : Fin nE) (𝔠 : Cusp) (m : ℤ) (T : ℝ),
+    0 ≤ T → MeasureTheory.MemLp (ρE d 𝔠 m) 2 (MeasureTheory.volume.restrict (Set.Icc (-T) T))
   /-- `t_j ∈ ℝ ∪ i[-1/2,1/2]` -/
   t_range : ∀ j, (t j).im = 0 ∨ ((t j).re = 0 ∧ |(t j).im| ≤ 1 / 2)
   /-- **Kuznetsov, same sign** (Drappeau (4.13), `𝔞 = ∞`, `𝔟 = 1`). -/
@@ -137,7 +140,7 @@ structure SpectralData (z : ℕ) where
       (plusTransform φ s * w / Complex.cosh (Real.pi * s) *
         (starRingEnd ℂ) (ρE d Cusp.inf m s) * ρE d Cusp.one n s)
     Summable M ∧ Summable Hk ∧ (∀ d, Integrable (Ed d)) ∧
-      HasSum (kuzGeomTerm z φ m n) (∑' k, Hk k + ∑ d, ∫ s, Ed d s + ∑' j, M j)
+      HasSum (kuzGeomTerm z φ m n) ((∑' k, Hk k) + (∑ d, ∫ s, Ed d s) + (∑' j, M j))
   /-- **Kuznetsov, opposite sign** (Drappeau (4.14), (4.18), (4.19)). -/
   kuznetsov_opp : ∀ φ : ℝ → ℂ, KuzTest φ → ∀ m n : ℕ, 0 < m → 0 < n →
     let w : ℂ := (Real.sqrt ((m : ℝ) * n) : ℂ)
@@ -147,7 +150,7 @@ structure SpectralData (z : ℕ) where
       (minusTransform φ s * w / Complex.cosh (Real.pi * s) *
         (starRingEnd ℂ) (ρE d Cusp.inf m s) * ρE d Cusp.one (-(n : ℤ)) s)
     Summable M ∧ (∀ d, Integrable (Ed d)) ∧
-      HasSum (kuzGeomTerm z φ m (-(n : ℤ))) (∑ d, ∫ s, Ed d s + ∑' j, M j)
+      HasSum (kuzGeomTerm z φ m (-(n : ℤ))) ((∑ d, ∫ s, Ed d s) + (∑' j, M j))
   /-- Hecke relation at the cusp `1` (Fricke-translated coefficients `e(-n/z) R₁(n)`). -/
   hecke_maass : ∀ j (m : ℕ) (n : ℤ), 0 < m → m.Coprime z → m.Coprime n.natAbs → n ≠ 0 →
     e (-((m : ℝ) * n) / z) * (Real.sqrt ((m : ℝ) * n.natAbs) : ℂ) * ρ j Cusp.one (m * n) =
