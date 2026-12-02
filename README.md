@@ -25,4 +25,15 @@ python endpoint-check.py
 
 The main verifier checks the signed-weight comparison and its endpoint. [check-comparison.py](check-comparison.py) checks the twelve-band comparison, and [endpoint-check.py](endpoint-check.py) checks the eight-band endpoint. [factor-region.py](factor-region.py) regenerates the paper’s factor-region figure using Matplotlib and NumPy.
 
+## Lean 4 formalization
+
+[The Lean development](lean/README.md) includes the sieve estimates, numerical certificates, and theorems that combine them. The entries for Theorems 3.12 and 4.1 take explicit analytic estimates as hypotheses. The shifted-prime result uses the factor exponent $0.72$, while Corollary 5.2 of the paper uses $0.699998$. See the [premise index](lean/PREMISES.md) and [handoff notes](lean/HANDOFF.md) for the individual hypotheses and remaining work.
+
+```sh
+cd lean
+lake exe cache get
+lake build
+lake env lean AxiomsCheck.lean
+```
+
 Lean formalizations are welcome as pull requests against `main`. Please identify the manuscript statement or certificate inequality that the Lean code verifies.

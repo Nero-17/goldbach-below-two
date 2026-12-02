@@ -1,0 +1,52 @@
+import GoldbachBelowTwo
+
+open GoldbachBelowTwo
+
+#print axioms signed_pointwise
+#print axioms all_even
+#print axioms shift_two
+#print axioms signed_pointwise_fine
+#print axioms GoldbachBelowTwo.OurProof.grh_of_nonvanishing
+#print axioms GoldbachBelowTwo.OurProof.avail_first_of_ourProof
+#print axioms GoldbachBelowTwo.OurProof.halfline_lower_of_ourProof
+#print axioms GoldbachBelowTwo.OurProof.all_even_ourProof
+#print axioms GoldbachBelowTwo.EulerGamma.exp_gamma_bounds
+#print axioms signed_pointwise_pos
+#print axioms GoldbachBelowTwo.allEvenCellPremises_of_fine'
+#print axioms GoldbachBelowTwo.Lower170.Bridge.linearSieveLowerM_of_fundamental
+#print axioms GoldbachBelowTwo.Distribution.WP57.T10.twoFormSelbergDeep_of_dusart
+#print axioms GoldbachBelowTwo.Lower170.Wire.rows170Premises_three
+#print axioms GoldbachBelowTwo.Lower170.Wire.rows170Premises_of_allRows
+#print axioms GoldbachBelowTwo.Distribution.R2.dispersionMajorant_of_residual
+#print axioms GoldbachBelowTwo.Distribution.R2.smoothingMain_of_bump
+#print axioms GoldbachBelowTwo.Distribution.R2.varianceMain_of_bump
+#print axioms GoldbachBelowTwo.Distribution.RoughSWProof.Perron.roughSWContourPremise_of_perron_shift
+#print axioms GoldbachBelowTwo.Distribution.RoughSWProof.Perron.roughSWLemma_of_dirichletZeroTheorem
+#print axioms GoldbachBelowTwo.Distribution.TransferEuler.Close.scalarSlackPremise_deep
+#print axioms GoldbachBelowTwo.Distribution.TransferEuler.Close.transferEulerDeepInputsPremise_of_mertens
+#print axioms GoldbachBelowTwo.Distribution.WP57.recipPrimeSum_of_dusart
+#print axioms GoldbachBelowTwo.Distribution.WP57.omegaIntervalErrorDeep_of_dusart
+#print axioms GoldbachBelowTwo.AllEvenExcl.lenSum_le_of_dusart
+#print axioms GoldbachBelowTwo.AllEvenExcl.lenSumW_le_of_dusart
+#print axioms GoldbachBelowTwo.AllEvenExcl.finiteCells_exclusion_of_rs36_leenosal
+#print axioms GoldbachBelowTwo.AllEvenExcl.specialCells_selberg_of_lit
+#print axioms GoldbachBelowTwo.Spectral.R1b.bumpDerivBound_ψ₁
+#print axioms GoldbachBelowTwo.Spectral.R1b.poissonTailPerC_ψ₁
+#print axioms GoldbachBelowTwo.Spectral.R1b.MidFreq.holo_bound_proved
+#print axioms GoldbachBelowTwo.Spectral.R1b.MidFreq.minus_reg_bound_proved
+#print axioms GoldbachBelowTwo.Spectral.R1b.MidFreq.maass_regular_bound
+#print axioms GoldbachBelowTwo.Spectral.R1b.MidFreq.holo_regular_bound
+#print axioms GoldbachBelowTwo.Spectral.R1b.MidFreq.eis_regular_bound
+#print axioms GoldbachBelowTwo.Spectral.R1b.MidFreq.maass_exceptional_bound
+#print axioms GoldbachBelowTwo.Distribution.R2.crossMain_of_bump
+#print axioms GoldbachBelowTwo.Distribution.R2.KernelReduction.sum_tau_mixed_ap_le
+#print axioms GoldbachBelowTwo.Distribution.R2.KernelReduction.sum_inv_smooth_tail_le
+#print axioms GoldbachBelowTwo.Distribution.TransferPP.log_deepF_le_E2_13008
+#print axioms GoldbachBelowTwo.Distribution.TransferPP.highConductors_ls_bound
+#print axioms GoldbachBelowTwo.Distribution.TransferPP.typeI_rough_bound
+#print axioms GoldbachBelowTwo.Distribution.TransferPP.typeI_hb_singleton_bound
+#print axioms GoldbachBelowTwo.Distribution.TransferPP.typeII_bilinear_box_bound
+#print axioms GoldbachBelowTwo.Upper170.micro_upper_of_presieve
+#print axioms GoldbachBelowTwo.Upper170.excluded_upper_of_ordered_sieve
+#print axioms GoldbachBelowTwo.Upper170.RestUpperKernel.genAll_countP_pos
+#print axioms GoldbachBelowTwo.Upper170.RestUpperKernel.mem_genAll
