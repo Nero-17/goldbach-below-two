@@ -2,13 +2,14 @@ import GoldbachBelowTwo.Core.Split
 import GoldbachBelowTwo.External.AllEvenCellPremises
 import GoldbachBelowTwo.External.Premises
 import GoldbachBelowTwo.Certificates.AllEvenCells.ExpSound
+import GoldbachBelowTwo.Analytic.EulerGamma
 
 /-!
 # The finite range of Theorem 4.1 from the fine premises (paper §4.1, §4.2)
 
 * `cells_of_fine`     : `42.83 ≤ log N ≤ 980 → 0.00000775972 H_N < D_b(N)`;
 * `bridge_of_fine`    : `980 ≤ log N ≤ 4600 → 0.003944384343 H_N < D_b(N)`;
-* `half_line_of_fine` : `log N ≥ 4600 → 0.02824985926 H_N < D_b(N)`;
+* `half_line_of_fine` : `log N ≥ 4600 → 0.0004 H_N < D_b(N)`;
 * `allEvenPremises_of_fine` : assembles `AllEvenPremises` from the fine premises and the
   Goldbach verification.
 
@@ -890,7 +891,7 @@ set_option maxRecDepth 100000 in
 /-- Theorem 4.1 on `log N ≥ 4600` (unweighted half-line), from the fine premises. -/
 theorem half_line_of_fine (P : AllEvenCellPremises) :
     ∀ N : ℕ, Even N → (4600 : ℝ) ≤ Real.log N →
-      (2824985926 / 10 ^ 11 : ℝ) * H N < D bAll N := by
+      (4 / 10 ^ 4 : ℝ) * H N < D bAll N := by
   intro N hN h1
   have hN2 : 2 ≤ N := by
     by_contra hc
@@ -913,21 +914,21 @@ theorem half_line_of_fine (P : AllEvenCellPremises) :
       (by rw [bAll_eq]; push_cast; norm_num)
   push_cast at u2 u3 u4
   have ht := tailBound_le P (D := 501 / 1000) (by norm_num) (by norm_num) h1 u2 u3 u4
-  have hγ := two_exp_neg_gamma
-  have hnum : (2824985926 / 10 ^ 11 : ℝ) < 420627 / 10000000 - tailBound (501 / 1000) L := by
-    have : (2824985926 / 10 ^ 11 : ℝ) < 420627 / 10000000 -
+  have hγ := EulerGamma.two_exp_neg_gamma_ge
+  have hnum : (4 / 10 ^ 4 : ℝ) < 127 / 10000 * (1122914 / 1000000) - tailBound (501 / 1000) L := by
+    have : (4 / 10 ^ 4 : ℝ) < 127 / 10000 * (1122914 / 1000000) -
       ((501 / 1000 / 2499 + 1000001 / 1000000 * (251012 / 100000) * (1 / 10 ^ 19) / 4600) /
           (65 / 100 * (372 / 1000) * (245 / 1000) ^ 2)
         + 4600 ^ 2 / (65 / 100) * (1 / 10 ^ 100 + 1 / 10 ^ 100)) := by norm_num
     linarith
-  have hlow' : 420627 / 10000000 * H N ≤ countWith N SqfTwo := by
+  have hlow' : 127 / 10000 * (1122914 / 1000000) * H N ≤ countWith N SqfTwo := by
     refine le_trans ?_ hlow
     have := mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_left hγ (show (0 : ℝ) ≤ 420627 / 10000000 by norm_num)) hHpos.le
+      (mul_le_mul_of_nonneg_left hγ (show (0 : ℝ) ≤ 127 / 10000 by norm_num)) hHpos.le
     linarith
   have := mul_lt_mul_of_pos_right hnum hHpos
-  have e : (420627 / 10000000 - tailBound (501 / 1000) L) * H N =
-    420627 / 10000000 * H N - tailBound (501 / 1000) L * H N := by ring
+  have e : (127 / 10000 * (1122914 / 1000000) - tailBound (501 / 1000) L) * H N =
+    127 / 10000 * (1122914 / 1000000) * H N - tailBound (501 / 1000) L * H N := by ring
   linarith
 
 /-- `AllEvenPremises` from the Goldbach verification and the fine premises. -/

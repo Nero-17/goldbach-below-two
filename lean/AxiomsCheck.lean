@@ -6,3 +6,8 @@ open GoldbachBelowTwo
 #print axioms all_even
 #print axioms shift_two
 #print axioms signed_pointwise_fine
+#print axioms GoldbachBelowTwo.OurProof.grh_of_nonvanishing
+#print axioms GoldbachBelowTwo.OurProof.avail_first_of_ourProof
+#print axioms GoldbachBelowTwo.OurProof.halfline_lower_of_ourProof
+#print axioms GoldbachBelowTwo.OurProof.all_even_ourProof
+#print axioms GoldbachBelowTwo.EulerGamma.exp_gamma_bounds

@@ -29,7 +29,7 @@ The weighted counts are over primes `p < N` with weight `(log p) f(1 - p/N)`:
 | `exclusion` | `(ae:comparison)` | Montgomery–Vaughan large sieve, Lee–Nosal, Rosser–Schoenfeld |
 | `selberg_square` | §4.1 "Two cells with prime input in both variables" | Lee, Schoenfeld |
 | `bridge_lower` | §4.2 | `triangular-bridge.tex` |
-| `halfline_lower` | §4.2 | Li–Shen Prop. 3.1 (last subtraction) |
+| `halfline_lower` | §4.2 | Li–Shen Prop. 3.1 (last subtraction), coefficient `.0127` |
 | `tail_exclusion` | §4.2 display | large sieve with `Q = N^{.245}` |
 -/
 
@@ -178,9 +178,10 @@ structure AllEvenCellPremises : Prop where
       availSum N (cellWeight false)
   /-- §4.2, Li–Shen Prop. 3.1 (last subtraction): for `L ≥ 4600` the unweighted count of
   primes `p < N` with `N - p` prime or a squarefree semiprime is at least
-  `.0420627 (2e^{-γ}) H_N`. -/
+  `.0127 (2e^{-γ}) H_N`. (The paper's value is `.0420627`; `.0127` is the coefficient reached
+  by the Our-Proof Lean development, see `External/OurProof/Bridges.lean`.) -/
   halfline_lower : ∀ N : ℕ, Even N → (4600 : ℝ) ≤ Real.log N →
-    420627 / 10000000 * (2 * Real.exp (-eulerMascheroniConstant)) * H N ≤ countWith N SqfTwo
+    127 / 10000 * (2 * Real.exp (-eulerMascheroniConstant)) * H N ≤ countWith N SqfTwo
   /-- §4.2 display, triangular range (`D = .2501`, units `C_N N / L`; weights
   `(log p)(rq/N)`, the factor `log p ≤ L` is included in the display). -/
   bridge_exclusion : ∀ N : ℕ, Even N → (980 : ℝ) ≤ Real.log N → Real.log N ≤ 4600 →

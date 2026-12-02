@@ -76,9 +76,9 @@ structure AllEvenPremises : Prop where
   /-- §4.2: triangular bridge on `980 ≤ log N ≤ 4600`. -/
   bridge : ∀ N : ℕ, Even N → (980 : ℝ) ≤ Real.log N → Real.log N ≤ 4600 →
     (3944384343 / 10 ^ 12 : ℝ) * H N < D bAll N
-  /-- §4.2: unweighted half-line `log N ≥ 4600`. -/
+  /-- §4.2: unweighted half-line `log N ≥ 4600` (only positivity is used). -/
   half_line : ∀ N : ℕ, Even N → (4600 : ℝ) ≤ Real.log N →
-    (2824985926 / 10 ^ 11 : ℝ) * H N < D bAll N
+    (4 / 10 ^ 4 : ℝ) * H N < D bAll N
 
 open Classical in
 /-- `#{p ≤ x : p prime, p + 2 prime or a product of two primes}`. -/
